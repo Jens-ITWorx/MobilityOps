@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api } from "../api/client";
+import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import type { Booking, Page } from "../api/types";
 import { brusselsDayStartIso, brusselsNextDayStartIso, toBrusselsDateTimeLocal } from "../i18n/brusselsDateTime";
 import { useLocaleFormat } from "../i18n/format";
@@ -27,6 +28,9 @@ export function Bookings() {
   const startsFrom = searchParams.get("from") ?? "";
   const startsTo = searchParams.get("to") ?? "";
   const location = searchParams.get("location") ?? "";
+  // Free-text filters wait until typing pauses; the previous results stay visible meanwhile.
+  const debouncedQuery = useDebouncedValue(query);
+  const debouncedLocation = useDebouncedValue(location);
   const sort = searchParams.get("sort") ?? "operational";
   const page = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
 
@@ -39,16 +43,24 @@ export function Bookings() {
     setSearchParams(next, { replace: true });
   }
 
+  // Structured filters (status, page, ...) show a loading state; only typing keeps the
+  // previous rows visible, so a list never shows rows that contradict a chosen filter.
+  const structuredFilters = JSON.stringify([page, status, startsFrom, startsTo, sort]);
+  const lastStructuredFilters = useRef(structuredFilters);
+
   useEffect(() => {
-    setBookings(null);
+    if (lastStructuredFilters.current !== structuredFilters) {
+      lastStructuredFilters.current = structuredFilters;
+      setBookings(null);
+    }
     setError(null);
     const params = new URLSearchParams({ page: String(page), page_size: "25" });
     if (status) params.set("status", status);
-    if (query) params.set("query", query);
+    if (debouncedQuery) params.set("query", debouncedQuery);
     // Date filters are Brussels calendar days regardless of the browser's own time zone.
     if (startsFrom) params.set("starts_from", brusselsDayStartIso(startsFrom));
     if (startsTo) params.set("starts_to", brusselsNextDayStartIso(startsTo));
-    if (location) params.set("location", location);
+    if (debouncedLocation) params.set("location", debouncedLocation);
     params.set("sort", sort);
     const controller = new AbortController();
     api
@@ -58,7 +70,7 @@ export function Bookings() {
         if (!controller.signal.aborted) setError(t("list.unavailable"));
       });
     return () => controller.abort();
-  }, [page, query, status, startsFrom, startsTo, location, sort, t]);
+  }, [page, debouncedQuery, status, startsFrom, startsTo, debouncedLocation, sort, structuredFilters, t]);
 
   return (
     <div className="page">

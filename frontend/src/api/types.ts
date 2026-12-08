@@ -57,6 +57,24 @@ export interface Booking extends BookingSummary {
   customer_name: string;
 }
 
+export interface BookingInspection {
+  public_ref: string;
+  type: string;
+  odometer_km: number;
+  fuel_level_percent: number;
+  cleanliness_ok: boolean;
+  damage_reported: boolean;
+  technical_warning: boolean;
+  notes: string | null;
+  completed_at: string;
+  completed_by: string | null;
+}
+
+export interface BookingDetail extends Booking {
+  inspections: BookingInspection[];
+  related_issue_refs: string[];
+}
+
 export interface CustomerOption {
   public_ref: string;
   display_name: string;
@@ -337,6 +355,7 @@ export interface KnowledgeHealth {
   source_document_count: number;
   reported_synced_document_count: number | null;
   reported_failed_document_count: number | null;
+  reported_failures_by_status?: Record<string, number> | null;
   last_sync_at: string | null;
   statistics_state: "verified" | "sync_reported" | "not_reported";
 }

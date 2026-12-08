@@ -31,6 +31,8 @@ export function DuplicateCustomerPanel({
   const b: EntitySnapshot = issue.related_snapshots[0];
   const survivor = survivorRef === a.public_ref ? a : b;
   const loser = survivorRef === a.public_ref ? b : a;
+  // An untouched field keeps the survivor's value on merge, so its radio must show that side.
+  const survivorSide: "a" | "b" = survivor === a ? "a" : "b";
   const conflictingFields = MERGE_FIELDS.filter(
     (field) => String(a[field] ?? "") !== String(b[field] ?? ""),
   );
@@ -130,7 +132,7 @@ export function DuplicateCustomerPanel({
                           <input
                             type="radio"
                             name={`field-${field}`}
-                            checked={(fieldChoices[field] ?? "a") === choice}
+                            checked={(fieldChoices[field] ?? survivorSide) === choice}
                             onChange={() =>
                               setFieldChoices((current) => ({ ...current, [field]: choice }))
                             }

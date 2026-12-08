@@ -99,7 +99,12 @@
       "defer": "Reporter",
       "reject": "Rejeter",
       "deferFailed": "Impossible de reporter ce problème.",
-      "rejectFailed": "Impossible de rejeter ce problème."
+      "rejectFailed": "Impossible de rejeter ce problème.",
+      "confirm_defer": "Reporter retire ce problème de la file ouverte. Le prochain contrôle de qualité le signale à nouveau s'il existe toujours.",
+      "confirm_reject": "Rejeter signifie qu'il ne s'agit pas d'un vrai problème. Pour un doublon possible, cette paire n'est plus signalée.",
+      "confirmButton_defer": "Oui, reporter",
+      "confirmButton_reject": "Oui, rejeter",
+      "cancel": "Annuler"
     },
     "explainer": {
       "whatIsWrong": "Ce qui ne va pas",

@@ -53,9 +53,9 @@
       },
       "handle-quality-issue": {
         "title": "4. Bekijk en behandel het gecreëerde datakwaliteitsprobleem",
-        "whatYouWillSee": "Een nieuw issue van het type 'kilometerstand-afwijking' bovenaan de werklijst.",
+        "whatYouWillSee": "De werklijst, gefilterd op kilometerstand-afwijkingen, met het nieuwe issue dat je retour aanmaakte (referentie DQ-RET-…).",
         "whyItMatters": "Elk gedetecteerd probleem heeft één afgebakende oplossingsstap — niets wordt automatisch stilzwijgend gecorrigeerd.",
-        "startAction": "Open het datakwaliteitsoverzicht en kies het nieuwste issue.",
+        "startAction": "Open het issue met referentie DQ-RET-… — of klik op de link in het retourresultaat.",
         "expectedOutcome": "Je ziet de aanbevolen actie, kiest een oplossing en het issue wordt opgelost met een audit-spoor."
       },
       "merge-duplicate": {

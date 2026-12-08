@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, get_db
+from app.core.client_ip import client_ip
 from app.core.config import get_settings
 from app.core.ratelimit import SlidingWindowLimiter
 from app.models.audit import AuditEvent
@@ -49,18 +50,11 @@ def ask_question(
     user: CurrentUser = Depends(get_current_user),
 ) -> GroundedAnswer:
     if _question_limiter is not None:
-        forwarded = request.headers.get("x-forwarded-for", "")
-        client_ip = (
-            forwarded.split(",")[-1].strip()
-            if forwarded
-            else request.client.host
-            if request.client
-            else "unknown"
-        )
+        requester_ip = client_ip(request)
         token = request.cookies.get(settings.session_cookie_name, "")
         session_key = hashlib.sha256(token.encode("utf-8")).hexdigest()
         retry_after = max(
-            _question_limiter.consume(f"ip:{client_ip}"),
+            _question_limiter.consume(f"ip:{requester_ip}"),
             _question_limiter.consume(f"session:{session_key}"),
         )
         if retry_after:
@@ -153,10 +147,14 @@ def knowledge_status(
     reported = latest_sync.after_json or {}
     synced = reported.get("synced")
     failed = reported.get("failed")
+    failures_by_status = reported.get("failed_by_status")
     return health.model_copy(
         update={
             "reported_synced_document_count": synced if isinstance(synced, int) else None,
             "reported_failed_document_count": failed if isinstance(failed, int) else None,
+            "reported_failures_by_status": (
+                failures_by_status if isinstance(failures_by_status, dict) else None
+            ),
             "last_sync_at": latest_sync.occurred_at,
             # A persisted sync callback is useful additional provenance, but must not
             # downgrade stronger provider-side verification to merely "reported".

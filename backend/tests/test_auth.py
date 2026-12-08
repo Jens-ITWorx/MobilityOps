@@ -103,29 +103,31 @@ def test_operations_manager_can_reset_demo(ops_client):
 
 
 def test_demo_reset_rejects_concurrent_rebuild(ops_client):
-    import app.api.routers.demo as demo_router
+    import app.services.demo_reset as demo_reset_service
 
-    assert demo_router._reset_guard.acquire(blocking=False)
+    assert demo_reset_service._reset_guard.acquire(blocking=False)
     try:
         response = ops_client.post("/api/v1/demo/reset")
     finally:
-        demo_router._reset_guard.release()
+        demo_reset_service._reset_guard.release()
     assert response.status_code == 409
 
 
 def test_demo_reset_database_lock_blocks_another_api_replica(ops_client):
-    import app.api.routers.demo as demo_router
+    import app.services.demo_reset as demo_reset_service
 
     # Use a raw connection: an ordinary Session intentionally participates in the
     # shared mutation barrier and would make an exclusive reset wait before it can test
     # this separate non-blocking replica lock.
     with engine.connect() as lock_connection:
-        lock_connection.scalar(select(func.pg_advisory_lock(demo_router._RESET_ADVISORY_LOCK_ID)))
+        lock_connection.scalar(
+            select(func.pg_advisory_lock(demo_reset_service.RESET_ADVISORY_LOCK_ID))
+        )
         try:
             response = ops_client.post("/api/v1/demo/reset")
         finally:
             lock_connection.scalar(
-                select(func.pg_advisory_unlock(demo_router._RESET_ADVISORY_LOCK_ID))
+                select(func.pg_advisory_unlock(demo_reset_service.RESET_ADVISORY_LOCK_ID))
             )
     assert response.status_code == 409
 
@@ -189,6 +191,7 @@ def test_demo_reset_cooldown_returns_retry_after(ops_client, monkeypatch):
 
 def test_demo_reset_rolls_back_every_change_when_integrity_check_fails(ops_client, monkeypatch):
     import app.api.routers.demo as demo_router
+    import app.services.demo_reset as demo_reset_service
 
     monkeypatch.setattr(demo_router.settings, "demo_reset_cooldown_seconds", 0)
     with SessionLocal() as db:
@@ -205,7 +208,7 @@ def test_demo_reset_rolls_back_every_change_when_integrity_check_fails(ops_clien
     def fail_integrity_check(_db):
         raise RuntimeError("Injected integrity-check failure")
 
-    monkeypatch.setattr(demo_router, "scenario_integrity_report", fail_integrity_check)
+    monkeypatch.setattr(demo_reset_service, "scenario_integrity_report", fail_integrity_check)
     with pytest.raises(RuntimeError, match="Injected integrity-check failure"):
         ops_client.post("/api/v1/demo/reset")
 

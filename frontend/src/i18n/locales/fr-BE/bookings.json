@@ -90,7 +90,8 @@
     "activatedTitle": "Location démarrée",
     "activatedDetail": "L’inspection {{inspection}} est enregistrée et le véhicule est loué.",
     "blockedTitle": "Location bloquée",
-    "blockedDetail": "L’inspection {{inspection}} contient une anomalie. Le véhicule a été retiré du service en toute sécurité."
+    "blockedDetail": "L’inspection {{inspection}} contient une anomalie. Le véhicule a été retiré du service en toute sécurité.",
+    "vehicleNotReady": "Le véhicule {{vehicle}} est en statut {{status}}. Un responsable doit le libérer avant que la location puisse commencer."
   },
   "detail": {
     "backLink": "Registre des réservations",
@@ -128,5 +129,14 @@
     "confirmCancel": "Confirmer l'annulation",
     "cancelling": "Annulation…",
     "cancelFailed": "La réservation n'a pas pu être annulée."
+  },
+  "history": {
+    "title": "Inspections et suivi",
+    "description": "Ce qui a été constaté au départ et au retour, et quels problèmes de qualité citent cette réservation.",
+    "kmDriven": "{{km}} km parcourus pendant cette location.",
+    "notClean": "Pas propre",
+    "noFindings": "Aucune constatation",
+    "by": "par {{name}}",
+    "relatedIssues": "Problèmes de qualité liés :"
   }
 }

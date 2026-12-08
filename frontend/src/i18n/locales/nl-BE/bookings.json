@@ -90,7 +90,8 @@
     "activatedTitle": "Huur is gestart",
     "activatedDetail": "Vertrekinspectie {{inspection}} is opgeslagen en het voertuig staat op verhuurd.",
     "blockedTitle": "Huur is geblokkeerd",
-    "blockedDetail": "Vertrekinspectie {{inspection}} bevat een afwijking. Het voertuig is veilig uit inzet genomen."
+    "blockedDetail": "Vertrekinspectie {{inspection}} bevat een afwijking. Het voertuig is veilig uit inzet genomen.",
+    "vehicleNotReady": "Voertuig {{vehicle}} staat op {{status}}. Een manager moet het vrijgeven voordat de huur kan starten."
   },
   "detail": {
     "backLink": "Boekingsoverzicht",
@@ -128,5 +129,14 @@
     "confirmCancel": "Annulering bevestigen",
     "cancelling": "Annuleren…",
     "cancelFailed": "De boeking kon niet worden geannuleerd."
+  },
+  "history": {
+    "title": "Inspecties en opvolging",
+    "description": "Wat bij vertrek en retour werd vastgesteld, en welke kwaliteitsproblemen naar deze boeking verwijzen.",
+    "kmDriven": "{{km}} km gereden tijdens deze huur.",
+    "notClean": "Niet proper",
+    "noFindings": "Geen bevindingen",
+    "by": "door {{name}}",
+    "relatedIssues": "Gekoppelde kwaliteitsproblemen:"
   }
 }

@@ -290,7 +290,11 @@ def procedures_sync_result(
             actor_label="n8n procedure sync",
             action="n8n_procedures_synced",
             entity_type="automation",
-            after={"synced": body.synced, "failed": body.failed},
+            after={
+                "synced": body.synced,
+                "failed": body.failed,
+                **({"failed_by_status": body.failed_by_status} if body.failed_by_status else {}),
+            },
             metadata={"execution_id": body.execution_id},
         )
         db.commit()

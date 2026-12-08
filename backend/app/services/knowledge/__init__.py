@@ -41,6 +41,7 @@ class KnowledgeHealth(BaseModel):
     source_document_count: int
     reported_synced_document_count: int | None
     reported_failed_document_count: int | None
+    reported_failures_by_status: dict[str, int] | None = None
     last_sync_at: datetime | None
     statistics_state: KnowledgeStatisticsState
 

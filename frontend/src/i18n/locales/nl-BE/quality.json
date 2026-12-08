@@ -99,7 +99,12 @@
       "defer": "Uitstellen",
       "reject": "Verwerpen",
       "deferFailed": "Kon dit probleem niet uitstellen.",
-      "rejectFailed": "Kon dit probleem niet verwerpen."
+      "rejectFailed": "Kon dit probleem niet verwerpen.",
+      "confirm_defer": "Uitstellen haalt dit probleem uit de open werklijst. De volgende kwaliteitsscan meldt het opnieuw als het nog steeds bestaat.",
+      "confirm_reject": "Verwerpen betekent: dit is geen echt probleem. Bij een mogelijk duplicaat wordt dit paar daarna niet meer gemeld.",
+      "confirmButton_defer": "Ja, uitstellen",
+      "confirmButton_reject": "Ja, verwerpen",
+      "cancel": "Annuleren"
     },
     "explainer": {
       "whatIsWrong": "Wat is er mis",

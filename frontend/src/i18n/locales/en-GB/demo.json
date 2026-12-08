@@ -53,9 +53,9 @@
       },
       "handle-quality-issue": {
         "title": "4. Handle the created data-quality issue",
-        "whatYouWillSee": "A new 'odometer regression' issue at the top of the work queue.",
+        "whatYouWillSee": "The work queue filtered to odometer regressions, including the new issue your return created (reference DQ-RET-…).",
         "whyItMatters": "Every detected issue has one bounded resolution step — nothing is silently auto-corrected.",
-        "startAction": "Open the data-quality overview and choose the newest issue.",
+        "startAction": "Open the issue with reference DQ-RET-… — or use the link in the return result.",
         "expectedOutcome": "You see the recommended action, choose a resolution, and the issue resolves with an audit trail."
       },
       "merge-duplicate": {

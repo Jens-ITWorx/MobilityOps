@@ -77,8 +77,10 @@ def test_list_includes_all_five_rule_types(ops_client):
 
 
 def test_scan_is_idempotent_once_seeded(ops_client):
-    # The session fixture already ran a scan as part of seeding; running again
-    # must not create duplicate open issues for the same (rule_type, entity).
+    # A demo reset seeds and scans; running the scan again must not create duplicate
+    # open issues for the same (rule_type, entity). Reset first: earlier tests in the
+    # session mutate readings, which a scan would legitimately flag.
+    _reset_demo(ops_client)
     response = ops_client.post("/api/v1/data-quality/scan")
     assert response.status_code == 200
     assert response.json()["created"] == {}
@@ -1418,3 +1420,94 @@ def test_scan_public_refs_are_collision_resistant() -> None:
     refs = {_new_scan_ref("DQ-SCAN") for _ in range(1000)}
     assert len(refs) == 1000
     assert all(ref.startswith("DQ-SCAN-") and len(ref) == 18 for ref in refs)
+
+
+def test_rejected_duplicate_pair_is_not_raised_again_by_scan(ops_client):
+    # Unlike a fact-based rule, "not a duplicate" is an operator judgement about the pair:
+    # the shared email/phone that triggered it is still there, so a rescan must respect it.
+    _reset_demo(ops_client)
+    issue = ops_client.get("/api/v1/data-quality/issues/DQ-DEMO-DUPLICATE").json()
+    pair = {issue["entity_ref"], *issue["evidence"]["related_refs"]}
+    rejected = ops_client.post("/api/v1/data-quality/issues/DQ-DEMO-DUPLICATE/reject")
+    assert rejected.status_code == 200
+
+    rescan = ops_client.post("/api/v1/data-quality/scan")
+    assert rescan.status_code == 200
+
+    reopened = [
+        item
+        for item in ops_client.get(
+            "/api/v1/data-quality/issues",
+            params={"rule_type": "possible_duplicate_customer", "status": "open"},
+        ).json()
+        if {item["entity_ref"], *item["evidence"].get("related_refs", [])} == pair
+    ]
+    assert reopened == []
+
+    _reset_demo(ops_client)
+
+
+def _evidence_update_count() -> int:
+    from sqlalchemy import func
+
+    with SessionLocal() as db:
+        return db.scalar(
+            select(func.count())
+            .select_from(AuditEvent)
+            .where(AuditEvent.action == "data_quality_issue_evidence_updated")
+        )
+
+
+def test_repeated_scan_does_not_replay_unpersisted_evidence_updates(ops_client):
+    # Regression: with autoflush disabled, a second regression on the same vehicle in one
+    # scan re-read the issue with populate_existing and discarded the first evidence merge,
+    # while its audit event was still committed -- so every scheduled scan logged the same
+    # "update" again and the evidence never changed.
+    _reset_demo(ops_client)
+    first = ops_client.post("/api/v1/data-quality/scan")
+    assert first.status_code == 200
+    after_first = _evidence_update_count()
+
+    second = ops_client.post("/api/v1/data-quality/scan")
+    assert second.status_code == 200
+    assert second.json()["created"] == {}
+    assert _evidence_update_count() == after_first
+
+    _reset_demo(ops_client)
+
+
+def test_odometer_evidence_merge_survives_a_second_call_in_the_same_session(ops_client):
+    from app.services.data_quality_odometer import open_odometer_regression_issue
+
+    _reset_demo(ops_client)
+    issue = _first_open(ops_client, "odometer_regression")
+    with SessionLocal() as db:
+        vehicle = db.scalar(select(Vehicle).where(Vehicle.public_ref == issue["entity_ref"]))
+        canonical_km = vehicle.odometer_km + 1000
+        open_odometer_regression_issue(
+            db,
+            vehicle=vehicle,
+            reading_ref="INSP-TEST-NEW",
+            reading_km=vehicle.odometer_km,
+            canonical_km=canonical_km,
+            source_type="return",
+            related_refs=["INSP-TEST-NEW"],
+            actor_label="test",
+        )
+        # A second regression for the same vehicle in the same unit of work.
+        open_odometer_regression_issue(
+            db,
+            vehicle=vehicle,
+            reading_ref="INSP-TEST-OTHER",
+            reading_km=vehicle.odometer_km,
+            canonical_km=canonical_km,
+            source_type="return",
+            related_refs=["INSP-TEST-OTHER"],
+            actor_label="test",
+        )
+        db.commit()
+
+    detail = ops_client.get(f"/api/v1/data-quality/issues/{issue['public_ref']}").json()
+    assert {"INSP-TEST-NEW", "INSP-TEST-OTHER"} <= set(detail["evidence"]["related_refs"])
+
+    _reset_demo(ops_client)

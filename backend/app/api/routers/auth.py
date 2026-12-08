@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, get_db
+from app.core.client_ip import client_ip
 from app.core.config import get_settings
 from app.core.ratelimit import FailedAttemptLimiter
 from app.core.security import (
@@ -37,13 +38,7 @@ _login_limiter = (
 
 
 def _client_key(request: Request) -> str:
-    # The API sits behind the web container's reverse proxy in every documented
-    # deployment. The proxy appends/overwrites the socket peer as the final hop, so an
-    # attacker-controlled leading value must never select a fresh limiter bucket.
-    forwarded = request.headers.get("x-forwarded-for", "")
-    if forwarded:
-        return forwarded.split(",")[-1].strip()
-    return request.client.host if request.client else "unknown"
+    return client_ip(request)
 
 
 oauth = OAuth()

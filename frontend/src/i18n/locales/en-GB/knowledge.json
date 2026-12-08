@@ -29,7 +29,11 @@
     "reportedSynced": "sync reported by n8n",
     "reportedFailed": "sync failures reported",
     "lastSync": "Latest sync report: {{when}}. Index state is independently checked through each managed source's exact identity and active RAGcore version.",
-    "noSyncReport": "No sync report has been received yet. Index evidence is checked separately through active RAGcore versions."
+    "noSyncReport": "No sync report has been received yet. Index evidence is checked separately through active RAGcore versions.",
+    "failureReasons": "Why uploads failed: {{reasons}}",
+    "reasonRateLimited": "rate limited by RAGcore (HTTP 429)",
+    "reasonNetwork": "no response from RAGcore",
+    "reasonHttp": "HTTP status {{code}}"
   },
   "providerNote": "This demo answers from a small, fixed set of indexed procedures — not a live RAGcore connection. A live RAGcore backend will later take over the same interface without changing how this page works.",
   "askHeading": "Ask a procedure question",

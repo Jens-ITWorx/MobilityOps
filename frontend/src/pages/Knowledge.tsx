@@ -28,7 +28,7 @@ function sourceDisplayTitle(title: string, t: (key: string, options?: Record<str
 
 export function Knowledge() {
   const { t, i18n } = useTranslation(["knowledge", "errors"]);
-  const { formatDateTime } = useLocaleFormat();
+  const { formatDateTime, formatNumber } = useLocaleFormat();
   const [status, setStatus] = useState<KnowledgeHealth | null>(null);
   const [statusSettled, setStatusSettled] = useState(false);
   const [question, setQuestion] = useState("");
@@ -120,6 +120,13 @@ export function Knowledge() {
         ? t("providerDemo")
         : t("providerUnavailable");
   const suggestedQuestions = t("suggestedQuestions", { returnObjects: true, defaultValue: [] }) as string[];
+  const failureReasons = Object.entries(status?.reported_failures_by_status ?? {})
+    .filter(([, count]) => count > 0)
+    .map(([code, count]) => {
+      const reason = code === "429" ? t("statistics.reasonRateLimited") : code === "network" ? t("statistics.reasonNetwork") : t("statistics.reasonHttp", { code });
+      return `${reason} × ${formatNumber(count)}`;
+    })
+    .join(", ");
 
   return (
     <div className="page">
@@ -171,6 +178,7 @@ export function Knowledge() {
             <strong>{status.reported_failed_document_count ?? "—"}</strong>
             <span>{t("statistics.reportedFailed")}</span>
           </div>
+          {failureReasons && <p className="knowledge-sync-failure-reasons">{t("statistics.failureReasons", { reasons: failureReasons })}</p>}
           <p>
             {status.last_sync_at
               ? t("statistics.lastSync", { when: formatDateTime(status.last_sync_at) })

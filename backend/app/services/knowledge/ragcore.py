@@ -458,6 +458,11 @@ class RAGcoreKnowledgeProvider:
                 and bool(answer_text.strip())
             )
             evidence_state: EvidenceState = "grounded" if is_grounded else "insufficient"
+            if not is_grounded and body.get("degraded") is True:
+                # RAGcore could not search at all (e.g. embedding_provider_unavailable).
+                # That is an outage, not a finding that the procedures lack the answer, so
+                # the visitor must see "temporarily unavailable" rather than "no evidence".
+                evidence_state = "unavailable"
             KNOWLEDGE_PROVIDER_REQUESTS.labels("answers", evidence_state).inc()
             self._close_answers_circuit()
             return GroundedAnswer(

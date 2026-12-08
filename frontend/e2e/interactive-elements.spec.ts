@@ -187,7 +187,23 @@ test("data quality issue detail: defer and reject buttons work", async ({ page, 
   await expect(page).toHaveURL(new RegExp(`/data-quality/${ref}$`));
   await expect(page.locator(".page-header .page-eyebrow")).toHaveText(ref);
   await page.getByRole("button", { name: "Defer" }).click();
+  // Deferring asks for confirmation first; nothing changes until it is confirmed.
+  await expect(page.locator(".badge.status-deferred")).toHaveCount(0);
+  await page.getByRole("button", { name: "Yes, defer" }).click();
   await expect(page.locator(".badge.status-deferred")).toBeVisible();
+});
+
+test("data quality: duplicate field choices follow the selected survivor", async ({ page }) => {
+  await page.goto("/data-quality/DQ-DEMO-DUPLICATE");
+  const compare = page.locator(".compare-table");
+  const differingRows = compare.locator("tbody tr").filter({ has: page.locator('input[type="radio"]') });
+  await expect(differingRows.first()).toBeVisible();
+
+  // Untouched fields keep the survivor's value on merge, so the radios must show that side.
+  await expect(compare.locator('td:nth-child(2) input[type="radio"]:checked')).toHaveCount(await differingRows.count());
+  await page.locator('input[name="survivor"]').nth(1).check();
+  await expect(compare.locator('td:nth-child(2) input[type="radio"]:checked')).toHaveCount(0);
+  await expect(compare.locator('td:nth-child(3) input[type="radio"]:checked')).toHaveCount(await differingRows.count());
 });
 
 test("data quality: providing missing fields resolves a vehicle issue", async ({ page, request }) => {

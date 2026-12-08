@@ -4,7 +4,7 @@
 
 | Version | Security support |
 |---|---|
-| Latest tagged PoC release and current `master` | Supported |
+| Latest tagged PoC release and current `main` | Supported |
 | Older commits, branches and untagged deployments | Not supported |
 
 MobilityOps is a synthetic-data proof of concept, not a production identity,

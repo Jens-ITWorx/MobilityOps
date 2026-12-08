@@ -132,6 +132,10 @@ export function Dashboard() {
       { key: "low", labelKey: "attention.tierLater", items: bySeverity("low") },
     ].filter((tier) => tier.items.length > 0);
   }, [attention, isUnfiltered]);
+  // The API sends a curated, capped selection of the queue, so "N more" must be counted
+  // against the real number of open issues, not against the length of that selection.
+  const shownAttention = attentionTiers.reduce((total, tier) => total + tier.items.length, 0);
+  const remainingAttention = Math.max((data?.metrics.open_quality_issues ?? 0) - shownAttention, 0);
 
   if (error) {
     return (
@@ -231,12 +235,12 @@ export function Dashboard() {
                   </ul>
                 </div>
               ))}
-              {isUnfiltered && attention.length > 6 && canSeeQuality && (
+              {isUnfiltered && remainingAttention > 0 && canSeeQuality && (
                 <p className="queue-more">
                   <Link to="/data-quality">
-                    <span className="queue-more-count" aria-hidden="true">{attention.length - 6}</span>
+                    <span className="queue-more-count" aria-hidden="true">{remainingAttention}</span>
                     <span className="queue-more-copy">
-                      <strong>{t("attention.remaining", { count: attention.length - 6 })}</strong>
+                      <strong>{t("attention.remaining", { count: remainingAttention })}</strong>
                       <small>{t("attention.remainingHint")}</small>
                     </span>
                     <span className="queue-more-arrow"><Icon name="chevron" /></span>

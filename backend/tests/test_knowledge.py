@@ -211,6 +211,56 @@ def test_ragcore_status_separates_sync_report_from_unverifiable_index(
     assert status["reported_failed_document_count"] == 1
     assert status["last_sync_at"] is not None
     assert status["statistics_state"] == "sync_reported"
+    assert status["reported_failures_by_status"] is None
+
+
+def test_ragcore_status_explains_why_procedure_uploads_failed(client, ops_client, monkeypatch):
+    class FakeRagcoreProvider:
+        def health(self, language="en-GB"):
+            return KnowledgeHealth(
+                provider="ragcore",
+                available=True,
+                detail="ready",
+                tenant="fleet-ops",
+                workspace="operations",
+                collection="internal-procedures",
+                document_count=11,
+                source_document_count=11,
+                reported_synced_document_count=None,
+                reported_failed_document_count=None,
+                last_sync_at=None,
+                statistics_state="verified",
+            )
+
+    monkeypatch.setattr(knowledge_router, "get_knowledge_provider", FakeRagcoreProvider)
+    headers = {"X-Service-Token": get_settings().n8n_callback_token}
+    sync = client.post(
+        "/api/v1/integrations/n8n/procedures-sync-result",
+        json={
+            "execution_id": "rag-failure-reasons-test",
+            "synced": 30,
+            "failed": 3,
+            "failed_by_status": {"429": 2, "network": 1},
+        },
+        headers=headers,
+    )
+    assert sync.status_code == 200
+
+    status = ops_client.get("/api/v1/knowledge/status?language=nl-BE").json()
+    assert status["reported_failed_document_count"] == 3
+    assert status["reported_failures_by_status"] == {"429": 2, "network": 1}
+
+    invalid = client.post(
+        "/api/v1/integrations/n8n/procedures-sync-result",
+        json={
+            "execution_id": "rag-failure-reasons-invalid",
+            "synced": 0,
+            "failed": 1,
+            "failed_by_status": {"<script>": 1},
+        },
+        headers=headers,
+    )
+    assert invalid.status_code == 422
 
 
 def test_ragcore_status_preserves_stronger_verified_index_evidence(client, ops_client, monkeypatch):
@@ -735,6 +785,34 @@ def test_ragcore_provider_not_answerable_is_insufficient_and_never_fabricates(mo
     )
     answer = provider.ask("Unrelated question?", "test-correlation-insufficient")
     assert answer.evidence_state == "insufficient"
+    assert answer.answer == ""
+    assert answer.sources == []
+
+
+def test_ragcore_degraded_not_answerable_is_unavailable_not_insufficient(monkeypatch):
+    # Seen live: RAGcore answers 200 with not_answerable while its embedding provider is
+    # down. "No evidence in the procedures" would misinform; it is an outage.
+    provider = RAGcoreKnowledgeProvider()
+    monkeypatch.setattr(provider._settings, "ragcore_space_id", "space-1")
+    monkeypatch.setattr(
+        provider,
+        "_client",
+        lambda: _FakeClient(
+            post_response=_FakeResponse(
+                200,
+                _answers_body(
+                    provider,
+                    answer="",
+                    answerability="not_answerable",
+                    citations=[],
+                    degraded=True,
+                    degradation_reasons=["embedding_provider_unavailable"],
+                ),
+            )
+        ),
+    )
+    answer = provider.ask("What must I do with a damaged return?", "test-correlation-degraded")
+    assert answer.evidence_state == "unavailable"
     assert answer.answer == ""
     assert answer.sources == []
 

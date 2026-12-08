@@ -339,3 +339,35 @@ def test_concurrent_issue_resolution_records_exactly_one_decision():
             db.execute(delete(AuditEvent).where(AuditEvent.entity_id == issue_id))
             db.execute(delete(DataQualityIssue).where(DataQualityIssue.id == issue_id))
             db.commit()
+
+
+def test_validation_errors_use_the_standard_error_envelope(ops_client):
+    response = ops_client.post(
+        "/api/v1/bookings",
+        json={"customer_ref": "CUS-0001", "vehicle_ref": "MO-001", "starts_at": "not-a-date"},
+    )
+    assert response.status_code == 422
+    error = response.json()["error"]
+    assert error["code"] == "422"
+    assert error["correlation_id"]
+    locations = [problem["location"] for problem in error["details"]["errors"]]
+    assert ["body", "starts_at"] in locations
+    assert ["body", "ends_at"] in locations
+    # The rejected input is never echoed back.
+    assert "not-a-date" not in response.text
+
+
+def test_direct_client_cannot_choose_its_limiter_key_with_a_forwarded_header():
+    from starlette.requests import Request
+
+    from app.core.client_ip import client_ip
+
+    spoofed = Request(
+        {
+            "type": "http",
+            "headers": [(b"x-forwarded-for", b"203.0.113.99")],
+            # A public address: Python treats the RFC 5737 documentation ranges as private.
+            "client": ("93.184.216.34", 40000),
+        }
+    )
+    assert client_ip(spoofed) == "93.184.216.34"

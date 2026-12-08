@@ -81,7 +81,7 @@ test("five-minute demo script end to end", async ({ page, request }) => {
     const qualityIssueRef = returned.quality_issue_ref;
     if (!qualityIssueRef) throw new Error("The regression return did not create a quality issue");
 
-    await expect(page.getByRole("link", { name: qualityIssueRef })).toBeVisible();
+    await expect(page.locator(".return-result").getByRole("link", { name: qualityIssueRef })).toBeVisible();
     await expect(page.getByText(/Klaargezet voor verwerking \(/)).toBeVisible();
 
     // Use the page-bound request context: the throwaway reset session above is
@@ -118,6 +118,13 @@ test("five-minute demo script end to end", async ({ page, request }) => {
       ]),
     );
     expect(trace.every((event) => event.correlation_id === returned.correlation_id)).toBe(true);
+
+    // After a reload the booking still tells what happened at return.
+    await page.reload();
+    const history = page.locator(".booking-inspection-history");
+    await expect(history.getByRole("heading", { name: "Inspecties en opvolging" })).toBeVisible();
+    await expect(history.getByText("Retourinspectie")).toBeVisible();
+    await expect(history.getByRole("link", { name: qualityIssueRef })).toBeVisible();
   });
 
   await test.step("6. resolve the duplicate customer scenario (S2)", async () => {

@@ -8,6 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.customer import Customer
+from app.models.data_quality import DataQualityIssue
 
 DUPLICATE_THRESHOLD = 70
 
@@ -40,6 +41,28 @@ def _normalize(value: str | None) -> str:
     return (value or "").strip().lower()
 
 
+def _rejected_pairs(db: Session) -> set[frozenset[str]]:
+    """Customer pairs an operator already judged "not a duplicate".
+
+    A rejection is a decision about the pair, so a later scan must not raise the same
+    pair again just because the matching email/phone is still there.
+    """
+    refs_by_id = dict(db.execute(select(Customer.id, Customer.public_ref)).tuples().all())
+    pairs: set[frozenset[str]] = set()
+    for issue in db.scalars(
+        select(DataQualityIssue).where(
+            DataQualityIssue.rule_type == "possible_duplicate_customer",
+            DataQualityIssue.entity_type == "customer",
+            DataQualityIssue.status == "rejected",
+        )
+    ).all():
+        entity_ref = refs_by_id.get(issue.entity_id)
+        for related_ref in (issue.evidence_json or {}).get("related_refs", []):
+            if entity_ref and related_ref:
+                pairs.add(frozenset((entity_ref, related_ref)))
+    return pairs
+
+
 def scan_duplicate_customers[ScanType: ScanAccumulator](
     db: Session, scan: ScanType, open_issue: OpenIssue[ScanType]
 ) -> None:
@@ -67,9 +90,12 @@ def scan_duplicate_customers[ScanType: ScanAccumulator](
             for offset, left in enumerate(indices):
                 candidate_pairs.update((left, right) for right in indices[offset + 1 :])
 
+    rejected = _rejected_pairs(db)
     for left, right in sorted(candidate_pairs):
         a = customers[left]
         b = customers[right]
+        if frozenset((a.public_ref, b.public_ref)) in rejected:
+            continue
         score = 0
         signals: list[dict] = []
         summary_parts: list[str] = []

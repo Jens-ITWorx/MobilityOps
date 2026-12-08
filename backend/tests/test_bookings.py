@@ -349,6 +349,11 @@ def test_checkout_odometer_regression_keeps_canonical_and_opens_bounded_quality_
     ).json()
     issue = next(item for item in issues if item["entity_ref"] == vehicle["public_ref"])
     assert issue["evidence"]["source_type"] == "checkout"
+    # The booking itself keeps showing what happened after a reload.
+    booking_detail = ops_client.get(f"/api/v1/bookings/{booking['public_ref']}").json()
+    assert [item["type"] for item in booking_detail["inspections"]] == ["checkout"]
+    assert booking_detail["inspections"][0]["odometer_km"] == vehicle["odometer_km"] - 1
+    assert issue["public_ref"] in booking_detail["related_issue_refs"]
     assert issue["evidence"]["correctable_booking_refs"] == []
     detail = ops_client.get(f"/api/v1/data-quality/issues/{issue['public_ref']}").json()
     assert any(snapshot["entity_type"] == "inspection" for snapshot in detail["related_snapshots"])
@@ -367,6 +372,100 @@ def test_checkout_odometer_regression_keeps_canonical_and_opens_bounded_quality_
     )
     assert retained.status_code == 200
     assert retained.json()["status"] == "resolved"
+
+
+
+def _reserved_booking_ready_for_checkout(ops_client, window, customer_ref="CUS-0001"):
+    # A vehicle with an open quality issue could not be released again, so skip those.
+    flagged_refs = {
+        issue["entity_ref"]
+        for issue in ops_client.get("/api/v1/data-quality/issues", params={"status": "open"}).json()
+    }
+    available = ops_client.get("/api/v1/bookings/availability", params=window).json()
+    vehicle_option = next(
+        item
+        for item in available
+        if item["operational_status"] == "available" and item["public_ref"] not in flagged_refs
+    )
+    vehicle = ops_client.get(f"/api/v1/vehicles/{vehicle_option['public_ref']}").json()
+    booking = ops_client.post(
+        "/api/v1/bookings",
+        json={"customer_ref": customer_ref, "vehicle_ref": vehicle["public_ref"], **window},
+    ).json()
+    confirmed = ops_client.post(
+        f"/api/v1/bookings/{booking['public_ref']}/complete-requirements",
+        json={"confirmation": "Licence and rental conditions checked"},
+    )
+    assert confirmed.status_code == 200
+    return booking, vehicle
+
+
+def _checkout(ops_client, booking_ref, odometer_km, **overrides):
+    return ops_client.post(
+        f"/api/v1/bookings/{booking_ref}/checkout",
+        json={
+            "start_odometer_km": odometer_km,
+            "fuel_level_percent": 90,
+            "cleanliness_ok": True,
+            "damage_reported": False,
+            "technical_warning": False,
+            **overrides,
+        },
+    )
+
+
+def test_checkout_refuses_vehicle_that_still_needs_cleaning(ops_client):
+    window = {"starts_at": "2053-09-01T10:00:00Z", "ends_at": "2053-09-02T12:00:00Z"}
+    first, vehicle = _reserved_booking_ready_for_checkout(ops_client, window)
+    flagged = _checkout(
+        ops_client, first["public_ref"], vehicle["odometer_km"], cleanliness_ok=False
+    )
+    assert flagged.status_code == 200
+    assert flagged.json()["booking_status"] == "blocked"
+    assert ops_client.get(f"/api/v1/vehicles/{vehicle['public_ref']}").json()[
+        "operational_status"
+    ] == "cleaning"
+
+    retry = _checkout(ops_client, first["public_ref"], vehicle["odometer_km"])
+    assert retry.status_code == 409
+    assert ops_client.get(f"/api/v1/bookings/{first['public_ref']}").json()["status"] == "blocked"
+
+
+def test_checkout_damage_blocks_vehicle_like_a_return_and_can_be_retried_after_release(
+    ops_client,
+):
+    window = {"starts_at": "2054-09-01T10:00:00Z", "ends_at": "2054-09-02T12:00:00Z"}
+    booking, vehicle = _reserved_booking_ready_for_checkout(ops_client, window)
+    flagged = _checkout(
+        ops_client, booking["public_ref"], vehicle["odometer_km"], damage_reported=True
+    )
+    assert flagged.status_code == 200
+    assert flagged.json()["booking_status"] == "blocked"
+    assert ops_client.get(f"/api/v1/vehicles/{vehicle['public_ref']}").json()[
+        "operational_status"
+    ] == "blocked"
+
+    released = ops_client.post(
+        f"/api/v1/vehicles/{vehicle['public_ref']}/release",
+        json={"reason": "Damage assessed and repaired"},
+    )
+    assert released.status_code == 200
+    assert released.json()["operational_status"] == "available"
+
+    retry = _checkout(ops_client, booking["public_ref"], vehicle["odometer_km"])
+    assert retry.status_code == 200
+    assert retry.json()["booking_status"] == "active"
+    assert ops_client.get(f"/api/v1/vehicles/{vehicle['public_ref']}").json()[
+        "operational_status"
+    ] == "rented"
+
+def test_location_filter_matches_part_of_the_location(ops_client):
+    vehicle = next(item for item in ops_client.get("/api/v1/vehicles").json() if item["location"])
+    fragment = vehicle["location"][:3].lower()
+    vehicles = ops_client.get("/api/v1/vehicles", params={"location": fragment}).json()
+    assert vehicle["public_ref"] in {item["public_ref"] for item in vehicles}
+    bookings = ops_client.get("/api/v1/bookings", params={"location": fragment}).json()
+    assert bookings, "a partial location should still match bookings"
 
 
 def test_get_booking_detail(ops_client):

@@ -11,10 +11,13 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user, get_db
 from app.models.booking import Booking
 from app.models.customer import Customer
+from app.models.data_quality import DataQualityIssue
 from app.models.inspection import Inspection
 from app.models.vehicle import Vehicle
 from app.schemas import (
     AvailableVehicleOut,
+    BookingDetailOut,
+    BookingInspectionOut,
     BookingOut,
     BookingPageOut,
     CancelBookingRequest,
@@ -84,7 +87,7 @@ def list_bookings(
             Vehicle, Booking.vehicle_id == Vehicle.id
         )
     if location:
-        stmt = stmt.where(Vehicle.location.ilike(location.strip()))
+        stmt = stmt.where(Vehicle.location.ilike(f"%{location.strip()}%"))
     if query:
         term = f"%{query.strip()}%"
         stmt = stmt.where(
@@ -215,14 +218,18 @@ def checkout_booking(
     booking = db.scalar(select(Booking).where(Booking.public_ref == public_ref).with_for_update())
     if booking is None:
         raise HTTPException(status_code=404, detail="Booking not found")
-    if booking.status != "reserved":
-        raise HTTPException(status_code=409, detail="Only a reserved booking can be checked out")
+    if booking.status not in ("reserved", "blocked"):
+        # A booking blocked by an earlier flagged checkout can be retried once the vehicle
+        # has been cleaned, repaired or released; the readiness check below enforces that.
+        raise HTTPException(
+            status_code=409, detail="Only a reserved or blocked booking can be checked out"
+        )
     if not booking.requirements_complete:
         raise HTTPException(status_code=409, detail="Booking requirements are incomplete")
     vehicle = db.scalar(select(Vehicle).where(Vehicle.id == booking.vehicle_id).with_for_update())
     if vehicle is None:
         raise HTTPException(status_code=500, detail="Booking references a missing vehicle")
-    if not vehicle.active or vehicle.operational_status in {"maintenance", "blocked", "rented"}:
+    if not vehicle.active or vehicle.operational_status != "available":
         raise HTTPException(status_code=409, detail="Vehicle is not ready for checkout")
     active_conflict = db.scalar(
         select(Booking.id).where(
@@ -282,8 +289,10 @@ def checkout_booking(
         )
     if attention_reasons:
         booking.status = "blocked"
+        # Same rule as a return (docs/04-domain-model.md): damage or a technical warning
+        # blocks the vehicle; anything else only needs cleaning before a retry.
         vehicle.operational_status = (
-            "maintenance" if body.damage_reported or body.technical_warning else "cleaning"
+            "blocked" if body.damage_reported or body.technical_warning else "cleaning"
         )
     else:
         booking.status = "active"
@@ -386,12 +395,12 @@ def list_available_vehicles(
     ]
 
 
-@router.get("/{public_ref}", response_model=BookingOut)
+@router.get("/{public_ref}", response_model=BookingDetailOut)
 def get_booking(
     public_ref: str,
     db: Session = Depends(get_db),
     _user: CurrentUser = Depends(get_current_user),
-) -> BookingOut:
+) -> BookingDetailOut:
     booking = db.scalar(select(Booking).where(Booking.public_ref == public_ref))
     if booking is None:
         raise HTTPException(status_code=404, detail="Booking not found")
@@ -399,7 +408,35 @@ def get_booking(
     vehicle = db.get(Vehicle, booking.vehicle_id)
     if customer is None or vehicle is None:
         raise HTTPException(status_code=500, detail="Booking references a missing record")
-    return _to_out(booking, customer, vehicle)
+    inspections = db.scalars(
+        select(Inspection)
+        .where(Inspection.booking_id == booking.id)
+        .order_by(Inspection.completed_at.asc())
+    ).all()
+    related_issue_refs = db.scalars(
+        select(DataQualityIssue.public_ref)
+        .where(DataQualityIssue.evidence_json["related_refs"].contains([booking.public_ref]))
+        .order_by(DataQualityIssue.detected_at.asc())
+    ).all()
+    return BookingDetailOut(
+        **_to_out(booking, customer, vehicle).model_dump(),
+        inspections=[
+            BookingInspectionOut(
+                public_ref=inspection.public_ref,
+                type=inspection.type,
+                odometer_km=inspection.odometer_km,
+                fuel_level_percent=inspection.fuel_level_percent,
+                cleanliness_ok=inspection.cleanliness_ok,
+                damage_reported=inspection.damage_reported,
+                technical_warning=inspection.technical_warning,
+                notes=inspection.notes,
+                completed_at=inspection.completed_at,
+                completed_by=inspection.completed_by,
+            )
+            for inspection in inspections
+        ],
+        related_issue_refs=list(related_issue_refs),
+    )
 
 
 @router.post("/{public_ref}/complete-requirements", response_model=BookingOut)
@@ -496,9 +533,8 @@ def cancel_booking(
     if booking is None:
         raise HTTPException(status_code=404, detail="Booking not found")
     if booking.status not in ("reserved", "blocked"):
-        # A booking blocked at checkout (damage, technical warning, ...) has no other exit:
-        # it never became active, so it can neither be returned nor completed. Cancelling
-        # it (audited, with a reason) is the only way to close the file.
+        # A booking blocked at checkout (damage, technical warning, ...) never became
+        # active: it is either retried once the vehicle is released, or cancelled here.
         raise HTTPException(
             status_code=409, detail="Only a reserved or blocked booking can be cancelled"
         )

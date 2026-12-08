@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api } from "../api/client";
+import { useDebouncedValue } from "../hooks/useDebouncedValue";
 import type { Page, Vehicle } from "../api/types";
 import { useLocaleFormat } from "../i18n/format";
 import { StatusBadge } from "../components/Badge";
@@ -20,6 +21,9 @@ export function Vehicles() {
   const attentionOnly = searchParams.get("attention_only") === "true";
   const query = searchParams.get("q") ?? "";
   const location = searchParams.get("location") ?? "";
+  // Free-text filters wait until typing pauses; the previous results stay visible meanwhile.
+  const debouncedQuery = useDebouncedValue(query);
+  const debouncedLocation = useDebouncedValue(location);
   const page = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
 
   function updateFilters(updates: Record<string, string | boolean | number | null>) {
@@ -31,14 +35,22 @@ export function Vehicles() {
     setSearchParams(next, { replace: true });
   }
 
+  // Structured filters (status, page, ...) show a loading state; only typing keeps the
+  // previous rows visible, so a list never shows rows that contradict a chosen filter.
+  const structuredFilters = JSON.stringify([status, attentionOnly, page]);
+  const lastStructuredFilters = useRef(structuredFilters);
+
   useEffect(() => {
-    setVehicles(null);
+    if (lastStructuredFilters.current !== structuredFilters) {
+      lastStructuredFilters.current = structuredFilters;
+      setVehicles(null);
+    }
     setError(null);
     const params = new URLSearchParams();
     if (status) params.set("status", status);
     if (attentionOnly) params.set("attention_only", "true");
-    if (query) params.set("query", query);
-    if (location) params.set("location", location);
+    if (debouncedQuery) params.set("query", debouncedQuery);
+    if (debouncedLocation) params.set("location", debouncedLocation);
     params.set("page", String(page));
     params.set("page_size", "25");
     const controller = new AbortController();
@@ -49,7 +61,7 @@ export function Vehicles() {
         if (!controller.signal.aborted) setError(t("list.unavailable"));
       });
     return () => controller.abort();
-  }, [status, attentionOnly, query, location, page, t]);
+  }, [status, attentionOnly, debouncedQuery, debouncedLocation, page, structuredFilters, t]);
 
   return (
     <div className="page">

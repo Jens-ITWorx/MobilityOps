@@ -2,7 +2,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { api } from "../api/client";
-import type { Booking, CheckoutBookingResult, RegisterReturnResult, VehicleDetail } from "../api/types";
+import type { Booking, BookingDetail as BookingDetailRecord, CheckoutBookingResult, RegisterReturnResult, VehicleDetail } from "../api/types";
 import { useDemoManifest } from "../context/DemoManifestContext";
 import { useLocaleFormat } from "../i18n/format";
 import { StatusBadge } from "../components/Badge";
@@ -13,6 +13,7 @@ import { PRODUCT_NAME } from "../product";
 import { describeApiError, type ApiErrorInfo } from "../api/errorMessages";
 import { ApiErrorNotice } from "../components/PageChrome";
 import { CheckoutForm } from "../components/CheckoutForm";
+import { BookingInspectionHistory } from "../components/BookingInspectionHistory";
 import { toBrusselsDateTimeLocal, tryBrusselsLocalToIso } from "../i18n/brusselsDateTime";
 
 export function BookingDetail() {
@@ -20,7 +21,7 @@ export function BookingDetail() {
   const { formatDateTime, formatNumber } = useLocaleFormat();
   const { publicRef } = useParams<{ publicRef: string }>();
   const { manifest, loading: manifestLoading } = useDemoManifest();
-  const [booking, setBooking] = useState<Booking | null>(null);
+  const [booking, setBooking] = useState<BookingDetailRecord | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [returnResult, setReturnResult] = useState<RegisterReturnResult | null>(null);
   const [canonicalOdometerKm, setCanonicalOdometerKm] = useState<number | null>(null);
@@ -50,7 +51,7 @@ export function BookingDetail() {
   const load = useCallback(() => {
     if (!publicRef) return;
     api
-      .get<Booking>(`/api/v1/bookings/${publicRef}`)
+      .get<BookingDetailRecord>(`/api/v1/bookings/${publicRef}`)
       .then(setBooking)
       .catch(() => setError(t("detail.notFound")));
   }, [publicRef, t]);
@@ -95,7 +96,7 @@ export function BookingDetail() {
     setActionError(null);
     try {
       const updated = await api.post<Booking>(`/api/v1/bookings/${publicRef}/cancel`, { reason: cancelReason });
-      setBooking(updated);
+      setBooking((current) => (current ? { ...current, ...updated } : current));
       setCancelReason("");
     } catch (err) {
       setActionError(describeApiError(t, err, "bookings:detail.cancelFailed"));
@@ -119,7 +120,7 @@ export function BookingDetail() {
       const updated = await api.post<Booking>(`/api/v1/bookings/${publicRef}/complete-requirements`, {
         confirmation: requirementsConfirmation,
       });
-      setBooking(updated);
+      setBooking((current) => (current ? { ...current, ...updated } : current));
       setRequirementsConfirmation("");
     } catch (err) {
       setActionError(describeApiError(t, err, "bookings:detail.requirementsFailed"));
@@ -140,7 +141,7 @@ export function BookingDetail() {
         ends_at: scheduleEndIso,
         reason: scheduleReason,
       });
-      setBooking(updated);
+      setBooking((current) => (current ? { ...current, ...updated } : current));
       setScheduleReason("");
     } catch (err) {
       setActionError(describeApiError(t, err, "bookings:detail.rescheduleFailed"));
@@ -166,6 +167,8 @@ export function BookingDetail() {
         <div><dt>{t("detail.endOdometer")}</dt><dd>{booking.end_odometer_km !== null ? `${formatNumber(booking.end_odometer_km)} km` : t("detail.endOdometerPending")}</dd></div>
         <div><dt>{t("detail.requirementsComplete")}</dt><dd>{booking.requirements_complete ? t("detail.yes") : t("detail.no")}</dd></div>
       </dl></section>
+
+      <BookingInspectionHistory booking={booking} />
 
       {booking.status === "reserved" && !booking.requirements_complete ? (
         <form className="record-surface requirements-confirmation" onSubmit={confirmRequirements}>
@@ -204,7 +207,7 @@ export function BookingDetail() {
       </form>}
 
       {checkoutResult && <section className={`record-surface checkout-result ${checkoutResult.activated ? "success" : "warning"}`} role="status"><h2>{t(checkoutResult.activated ? "checkout.activatedTitle" : "checkout.blockedTitle")}</h2><p>{t(checkoutResult.activated ? "checkout.activatedDetail" : "checkout.blockedDetail", { inspection: checkoutResult.inspection_ref })}</p></section>}
-      {!checkoutResult && booking.status === "reserved" && booking.requirements_complete && <CheckoutForm bookingRef={booking.public_ref} vehicleRef={booking.vehicle_ref} onRecorded={handleCheckout} />}
+      {!checkoutResult && (booking.status === "reserved" || booking.status === "blocked") && booking.requirements_complete && <CheckoutForm bookingRef={booking.public_ref} vehicleRef={booking.vehicle_ref} onRecorded={handleCheckout} />}
 
       {isReturnAnomalyScenario && !returnResult && canonicalOdometerKm !== null && (
         <section className="record-surface scenario-callout" aria-label={t("returns:scenario.ariaLabel")}>

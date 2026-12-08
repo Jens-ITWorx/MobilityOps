@@ -99,7 +99,12 @@
       "defer": "Defer",
       "reject": "Reject",
       "deferFailed": "Could not defer this issue.",
-      "rejectFailed": "Could not reject this issue."
+      "rejectFailed": "Could not reject this issue.",
+      "confirm_defer": "Deferring removes this issue from the open queue. The next quality scan raises it again if it still exists.",
+      "confirm_reject": "Rejecting means this is not a real problem. For a possible duplicate, this pair is not raised again.",
+      "confirmButton_defer": "Yes, defer",
+      "confirmButton_reject": "Yes, reject",
+      "cancel": "Cancel"
     },
     "explainer": {
       "whatIsWrong": "What's wrong",

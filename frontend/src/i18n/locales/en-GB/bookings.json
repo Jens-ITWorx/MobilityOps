@@ -90,7 +90,8 @@
     "activatedTitle": "Rental started",
     "activatedDetail": "Departure inspection {{inspection}} was saved and the vehicle is now rented.",
     "blockedTitle": "Rental blocked",
-    "blockedDetail": "Departure inspection {{inspection}} contains an exception. The vehicle was safely removed from service."
+    "blockedDetail": "Departure inspection {{inspection}} contains an exception. The vehicle was safely removed from service.",
+    "vehicleNotReady": "Vehicle {{vehicle}} is {{status}}. A manager must release it before the rental can start."
   },
   "detail": {
     "backLink": "Booking ledger",
@@ -128,5 +129,14 @@
     "confirmCancel": "Confirm cancellation",
     "cancelling": "Cancelling…",
     "cancelFailed": "The booking could not be cancelled."
+  },
+  "history": {
+    "title": "Inspections and follow-up",
+    "description": "What was recorded at departure and return, and which quality issues cite this booking.",
+    "kmDriven": "{{km}} km driven during this rental.",
+    "notClean": "Not clean",
+    "noFindings": "No findings",
+    "by": "by {{name}}",
+    "relatedIssues": "Linked quality issues:"
   }
 }

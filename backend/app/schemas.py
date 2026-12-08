@@ -92,6 +92,26 @@ class BookingOut(BookingSummaryOut):
     customer_name: str
 
 
+class BookingInspectionOut(BaseModel):
+    public_ref: str
+    type: str
+    odometer_km: int
+    fuel_level_percent: int
+    cleanliness_ok: bool
+    damage_reported: bool
+    technical_warning: bool
+    notes: str | None
+    completed_at: datetime
+    completed_by: str | None
+
+
+class BookingDetailOut(BookingOut):
+    # The departure and return inspections stay visible after a reload, together with
+    # the data-quality issues that cite this booking (e.g. an odometer regression).
+    inspections: list[BookingInspectionOut] = Field(default_factory=list)
+    related_issue_refs: list[str] = Field(default_factory=list)
+
+
 class CreateBookingRequest(BaseModel):
     customer_ref: str = Field(min_length=3, max_length=20)
     vehicle_ref: str = Field(min_length=3, max_length=20)
@@ -327,6 +347,12 @@ class ProcedureSyncResultIn(BaseModel):
     execution_id: str = Field(max_length=120)
     synced: int = Field(ge=0)
     failed: int = Field(default=0, ge=0)
+    # Why uploads failed, keyed by RAGcore's HTTP status ("429") or "network" when no
+    # response arrived -- so a failure count is diagnosable without opening n8n.
+    failed_by_status: dict[
+        Annotated[str, StringConstraints(pattern=r"^([1-5][0-9]{2}|network)$")],
+        Annotated[int, Field(ge=0)],
+    ] = Field(default_factory=dict, max_length=20)
 
 
 class ProcedureSyncResultResult(BaseModel):

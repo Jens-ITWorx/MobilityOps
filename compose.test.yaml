@@ -18,6 +18,8 @@ services:
       MCP_HUB_REGISTRATION_ENABLED: "false"
       DEMO_ALLOW_RESET: "true"
       DEMO_RESET_COOLDOWN_SECONDS: "0"
+      # Tests reset the demo themselves; a scheduled rebuild mid-run would race them.
+      DEMO_NIGHTLY_RESET_HOUR: "-1"
     ports: !reset []
 
   web:

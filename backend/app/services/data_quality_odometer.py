@@ -163,6 +163,10 @@ def open_odometer_regression_issue(
             "source_types": source_types,
             "signals": existing_signals,
         }
+        # The session runs with autoflush disabled and the lookup above re-reads the row
+        # with populate_existing, so an unflushed merge would be discarded by the next
+        # regression on this vehicle in the same unit of work while its audit event survives.
+        db.flush()
         if actor_label is not None and (
             merged_related_refs != before_related_refs
             or merged_correctable_refs != before_correctable_refs

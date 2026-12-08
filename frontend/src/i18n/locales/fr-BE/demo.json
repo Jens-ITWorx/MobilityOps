@@ -53,9 +53,9 @@
       },
       "handle-quality-issue": {
         "title": "4. Traiter le problème de qualité créé",
-        "whatYouWillSee": "Un nouveau problème « anomalie de kilométrage » en haut de la file de travail.",
+        "whatYouWillSee": "La file de travail filtrée sur les anomalies de kilométrage, avec le nouveau problème créé par votre retour (référence DQ-RET-…).",
         "whyItMatters": "Chaque problème détecté a une étape de résolution unique et délimitée — rien n'est corrigé automatiquement en silence.",
-        "startAction": "Ouvrez l'aperçu qualité des données et choisissez le problème le plus récent.",
+        "startAction": "Ouvrez le problème avec la référence DQ-RET-… — ou utilisez le lien dans le résultat du retour.",
         "expectedOutcome": "Vous voyez l'action recommandée, choisissez une résolution, et le problème se résout avec une piste d'audit."
       },
       "merge-duplicate": {

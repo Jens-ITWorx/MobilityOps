@@ -653,7 +653,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/BookingOut'
+                $ref: '#/components/schemas/BookingDetailOut'
         '422':
           description: Validation Error
           content:
@@ -2492,6 +2492,117 @@ components:
       - location
       - operational_status
       title: AvailableVehicleOut
+    BookingDetailOut:
+      properties:
+        public_ref:
+          type: string
+          title: Public Ref
+        customer_ref:
+          type: string
+          title: Customer Ref
+        vehicle_ref:
+          type: string
+          title: Vehicle Ref
+        starts_at:
+          type: string
+          format: date-time
+          title: Starts At
+        ends_at:
+          type: string
+          format: date-time
+          title: Ends At
+        status:
+          type: string
+          title: Status
+        start_odometer_km:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Start Odometer Km
+        end_odometer_km:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: End Odometer Km
+        requirements_complete:
+          type: boolean
+          title: Requirements Complete
+        customer_name:
+          type: string
+          title: Customer Name
+        inspections:
+          items:
+            $ref: '#/components/schemas/BookingInspectionOut'
+          type: array
+          title: Inspections
+        related_issue_refs:
+          items:
+            type: string
+          type: array
+          title: Related Issue Refs
+      type: object
+      required:
+      - public_ref
+      - customer_ref
+      - vehicle_ref
+      - starts_at
+      - ends_at
+      - status
+      - start_odometer_km
+      - end_odometer_km
+      - requirements_complete
+      - customer_name
+      title: BookingDetailOut
+    BookingInspectionOut:
+      properties:
+        public_ref:
+          type: string
+          title: Public Ref
+        type:
+          type: string
+          title: Type
+        odometer_km:
+          type: integer
+          title: Odometer Km
+        fuel_level_percent:
+          type: integer
+          title: Fuel Level Percent
+        cleanliness_ok:
+          type: boolean
+          title: Cleanliness Ok
+        damage_reported:
+          type: boolean
+          title: Damage Reported
+        technical_warning:
+          type: boolean
+          title: Technical Warning
+        notes:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Notes
+        completed_at:
+          type: string
+          format: date-time
+          title: Completed At
+        completed_by:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Completed By
+      type: object
+      required:
+      - public_ref
+      - type
+      - odometer_km
+      - fuel_level_percent
+      - cleanliness_ok
+      - damage_reported
+      - technical_warning
+      - notes
+      - completed_at
+      - completed_by
+      title: BookingInspectionOut
     BookingOut:
       properties:
         public_ref:
@@ -3443,6 +3554,13 @@ components:
           - type: integer
           - type: 'null'
           title: Reported Failed Document Count
+        reported_failures_by_status:
+          anyOf:
+          - additionalProperties:
+              type: integer
+            type: object
+          - type: 'null'
+          title: Reported Failures By Status
         last_sync_at:
           anyOf:
           - type: string
@@ -3992,6 +4110,14 @@ components:
           minimum: 0.0
           title: Failed
           default: 0
+        failed_by_status:
+          patternProperties:
+            ^([1-5][0-9]{2}|network)$:
+              type: integer
+              minimum: 0.0
+          type: object
+          maxProperties: 20
+          title: Failed By Status
       type: object
       required:
       - execution_id

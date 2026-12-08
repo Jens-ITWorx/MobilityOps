@@ -76,6 +76,7 @@
     "damage": "Dommage",
     "technicalWarning": "Avertissement technique",
     "inspectionTypes": {
+      "checkout": "Inspection au départ",
       "departure": "Inspection de départ",
       "return": "Inspection de retour"
     },

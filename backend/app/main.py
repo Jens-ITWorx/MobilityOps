@@ -3,6 +3,7 @@ import uuid
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
@@ -39,6 +40,7 @@ from app.core.observability import (
     request_finished,
     request_started,
 )
+from app.services.demo_reset_scheduler import start_nightly_demo_reset, stop_nightly_demo_reset
 from app.services.dispatcher import start_background_dispatcher, stop_background_dispatcher
 
 settings = get_settings()
@@ -51,7 +53,9 @@ async def lifespan(_app: FastAPI):
     with SessionLocal() as db:
         bootstrap_initial_admin(db)
     start_background_dispatcher()
+    start_nightly_demo_reset()
     yield
+    stop_nightly_demo_reset()
     stop_background_dispatcher()
 
 
@@ -140,6 +144,30 @@ def handle_http_exception(request: Request, exc: HTTPException) -> JSONResponse:
             details={},
         ),
         headers=exc.headers,
+    )
+
+
+@app.exception_handler(RequestValidationError)
+def handle_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
+    # Same envelope as every other error, so the UI gets a message and correlation id.
+    # Only the location and reason of each problem are returned, never the input value.
+    return JSONResponse(
+        status_code=422,
+        content=error_body(
+            code="422",
+            message="The request did not pass validation.",
+            correlation_id=getattr(request.state, "correlation_id", str(uuid.uuid4())),
+            details={
+                "errors": [
+                    {
+                        "location": [str(part) for part in error.get("loc", ())],
+                        "message": str(error.get("msg", "")),
+                        "type": str(error.get("type", "")),
+                    }
+                    for error in exc.errors()
+                ]
+            },
+        ),
     )
 
 

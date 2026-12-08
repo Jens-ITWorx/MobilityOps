@@ -106,7 +106,17 @@ test("remaining attention items use a compact, legible queue action", async ({ p
   await loginAsOperationsManager(page);
 
   const queueAction = page.locator(".queue-more a");
-  await expect(queueAction).toContainText("Nog 2 aandachtspunten");
+  await expect(queueAction).toBeVisible();
+  // The dashboard shows a capped selection; the remainder must be counted against every
+  // open issue in the database, not against the length of that selection.
+  // The reset above cleared the request fixture's session, so read with the page's login.
+  const dashboard = await (await page.request.get("/api/v1/dashboard")).json();
+  await expect(page.locator(".attention-list > li").first()).toBeVisible();
+  const shownRows = await page.locator(".attention-list > li").count();
+  const remaining = dashboard.metrics.open_quality_issues - shownRows;
+  expect(remaining).toBeGreaterThan(2);
+  await expect(queueAction.locator(".queue-more-count")).toHaveText(String(remaining));
+  await expect(queueAction).toContainText(`Nog ${remaining} aandachtspunten`);
   await expect(queueAction).toContainText("Open de volledige werklijst");
   const actionBox = await queueAction.boundingBox();
   const arrowBox = await queueAction.locator(".queue-more-arrow svg").boundingBox();
@@ -139,4 +149,34 @@ test("Knowledge Hub renders independently verified RAGcore index evidence", asyn
 
   await expect(page.getByText("11 procedures geïndexeerd")).toBeVisible();
   await expect(page.getByText("exact gevonden en actief gepubliceerd")).toBeVisible();
+  await expect(page.locator(".knowledge-sync-failure-reasons")).toHaveCount(0);
+});
+
+test("Knowledge Hub explains why procedure uploads failed", async ({ page }) => {
+  await loginAsOperationsManager(page);
+  await page.route("**/api/v1/knowledge/status**", async (route) => {
+    await route.fulfill({
+      contentType: "application/json",
+      body: JSON.stringify({
+        provider: "ragcore",
+        available: true,
+        detail: "11/11 managed sources verified",
+        tenant: "northstar-mobility-demo",
+        workspace: "mobilityops",
+        collection: "internal-procedures",
+        document_count: 11,
+        source_document_count: 11,
+        reported_synced_document_count: 0,
+        reported_failed_document_count: 33,
+        reported_failures_by_status: { "429": 32, network: 1 },
+        last_sync_at: "2026-10-22T22:00:00Z",
+        statistics_state: "verified",
+      }),
+    });
+  });
+  await page.goto("/knowledge");
+
+  await expect(page.locator(".knowledge-sync-failure-reasons")).toHaveText(
+    "Waarom uploads mislukten: begrensd door RAGcore (HTTP 429) × 32, geen antwoord van RAGcore × 1",
+  );
 });

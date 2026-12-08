@@ -57,7 +57,7 @@ def list_vehicles(
     if status:
         stmt = stmt.where(Vehicle.operational_status == status)
     if location:
-        stmt = stmt.where(Vehicle.location.ilike(location.strip()))
+        stmt = stmt.where(Vehicle.location.ilike(f"%{location.strip()}%"))
     if query:
         term = f"%{query.strip()}%"
         stmt = stmt.where(

@@ -1,14 +1,14 @@
 # Fleet Ops
 
-<p align="center"><strong>One operational workspace for a fictional vehicle rental fleet.</strong></p>
+**Self-hosted fleet operations, from booking to audited return.**
 
-<p align="center"><a href="#try-the-demo">Try the demo</a> · <a href="#what-you-can-do">Features</a> · <a href="#how-it-works">Architecture</a> · <a href="#deployment-notes">Deployment</a></p>
+[Try the demo](#try-the-demo) · [Product walkthrough](#product-walkthrough) · [Architecture](#how-it-works) · [Deployment](#deployment-notes)
 
-Fleet Ops is the application in the `MobilityOps` repository. It brings vehicles, bookings, returns, data quality and procedures into one controlled workspace. This public edition uses **synthetic people, vehicles and activity** so you can explore the real workflows without exposing operational data.
+Fleet Ops is the app in the `MobilityOps` repository. It gives vehicle rental and service teams one place to manage vehicles, bookings, return inspections and data quality, and to look up operating procedures. This demo uses a fictional operator and synthetic records.
 
-![Fleet Ops guided demo entry](frontend/e2e/__screenshots__/highlights-main.png)
+![Fleet Ops operations dashboard showing fleet availability, bookings and issues requiring attention](frontend/public/demo/dashboard.webp)
 
-*The application supports English, Dutch and French. This demo capture shows the Dutch interface.*
+*Fleet Ops dashboard for the fictional Northstar Mobility fleet.*
 
 ## Try the demo
 
@@ -23,6 +23,26 @@ Open <http://localhost:1228>. No demo password is required. Choose **Highlights 
 
 The demo includes a deterministic dataset and a local knowledge provider. It does not require a live external AI service or production n8n endpoint.
 
+## Product walkthrough
+
+### Register a vehicle return
+
+Confirm an inspection and see the updated vehicle and booking, the status of automation delivery and a link to the audit trail.
+
+![Confirmed vehicle return with vehicle status, queued delivery and a link to the audit trail](frontend/public/demo/vehicle-return.webp)
+
+### Review a duplicate customer
+
+Compare records, choose which fields to retain and see where the booking history will move.
+
+![Fleet Ops data quality workbench comparing two fictional customer records](frontend/public/demo/data-quality.webp)
+
+### Find the relevant procedure
+
+Ask how to handle a damaged return and inspect the cited evidence from the local demo knowledge provider.
+
+![Fleet Ops Knowledge Hub showing a damage procedure answer with citations](frontend/public/demo/knowledge.webp)
+
 ## What you can do
 
 | Area | Workflow |
@@ -33,8 +53,6 @@ The demo includes a deterministic dataset and a local knowledge provider. It doe
 | Knowledge | Ask procedural questions and inspect cited evidence; insufficient evidence stays unanswered. |
 | Integrations | See delivery state, bounded retries and correlated audit events. |
 | Administration | Manage roles, privacy exports, anonymisation and retention controls. |
-
-![Fleet Ops interface overview](frontend/public/og-fleet-ops.svg)
 
 ## How it works
 

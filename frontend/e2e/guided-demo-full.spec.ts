@@ -8,6 +8,9 @@ async function resetDemoData(request: APIRequestContext) {
 }
 
 test.describe.configure({ mode: "serial" });
+// Eight real steps (return, merge, grounded answer, ...) sit close to the default 30 s on
+// a loaded runner; give the end-to-end walkthrough explicit headroom.
+test.describe.configure({ timeout: 90_000 });
 
 test("full guided demo walkthrough, start to finish, restoring the environment after", async ({
   page,
@@ -51,9 +54,10 @@ test("full guided demo walkthrough, start to finish, restoring the environment a
   });
 
   await test.step("step 4: handle the newly created data-quality issue", async () => {
-    await expect(page).toHaveURL(/\/data-quality$/);
+    // The guide opens the queue already filtered to odometer regressions.
+    await expect(page).toHaveURL(/\/data-quality\?rule_type=odometer_regression$/);
     await expect(page.getByRole("heading", { name: "4. Bekijk en behandel" })).toBeVisible();
-    await page.getByLabel("Regeltype").selectOption("odometer_regression");
+    await expect(page.getByLabel("Regeltype")).toHaveValue("odometer_regression");
     const odometerIssue = page.getByRole("row", {
       name: /Afwijkende kilometerstand.*MO-024/,
     });

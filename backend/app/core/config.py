@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # The visible product name is fixed and never translated or configured per-deployment --
@@ -58,6 +59,9 @@ class Settings(BaseSettings):
     demo_timezone: str = "Europe/Brussels"
     demo_allow_reset: bool = True
     demo_reset_cooldown_seconds: int = 60
+    # Local hour (demo_timezone) at which a shared public demo is rebuilt every night so
+    # its relative scenario dates and attention queue stay fresh; -1 disables it.
+    demo_nightly_reset_hour: int = Field(default=4, ge=-1, le=23)
     mcp_hub_health_cache_seconds: int = 60
     initial_admin_email: str = ""
     initial_admin_password: str = ""

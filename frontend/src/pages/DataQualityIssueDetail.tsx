@@ -541,6 +541,7 @@ export function DataQualityIssueDetail() {
   const [issue, setIssue] = useState<IssueDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<ApiErrorInfo | null>(null);
+  const [pendingAction, setPendingAction] = useState<"defer" | "reject" | null>(null);
   const [justResolved, setJustResolved] = useState(false);
 
   const load = useCallback(() => {
@@ -572,6 +573,7 @@ export function DataQualityIssueDetail() {
 
   async function handleAction(action: "defer" | "reject") {
     if (!issue) return;
+    setPendingAction(null);
     setActionError(null);
     try {
       await api.post(`/api/v1/data-quality/issues/${issue.public_ref}/${action}`);
@@ -649,14 +651,28 @@ export function DataQualityIssueDetail() {
         <section className="panel defer-reject-panel" aria-labelledby="resolution-heading">
           <h2 id="resolution-heading">{t("detail.deferOrReject.heading")}</h2>
           <p>{t("detail.deferOrReject.description")}</p>
-          <div className="resolution-actions">
-            <button type="button" className="button-tertiary" onClick={() => handleAction("defer")}>
-              {t("detail.deferOrReject.defer")}
-            </button>
-            <button type="button" className="button-tertiary button-tertiary-destructive" onClick={() => handleAction("reject")}>
-              {t("detail.deferOrReject.reject")}
-            </button>
-          </div>
+          {pendingAction ? (
+            <div className="resolution-confirm" role="group" aria-label={t(`detail.deferOrReject.${pendingAction}`)}>
+              <p>{t(`detail.deferOrReject.confirm_${pendingAction}`)}</p>
+              <div className="resolution-actions">
+                <button type="button" className={pendingAction === "reject" ? "button-tertiary button-tertiary-destructive" : "button-tertiary"} onClick={() => handleAction(pendingAction)}>
+                  {t(`detail.deferOrReject.confirmButton_${pendingAction}`)}
+                </button>
+                <button type="button" className="button-tertiary" onClick={() => setPendingAction(null)}>
+                  {t("detail.deferOrReject.cancel")}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="resolution-actions">
+              <button type="button" className="button-tertiary" onClick={() => setPendingAction("defer")}>
+                {t("detail.deferOrReject.defer")}
+              </button>
+              <button type="button" className="button-tertiary button-tertiary-destructive" onClick={() => setPendingAction("reject")}>
+                {t("detail.deferOrReject.reject")}
+              </button>
+            </div>
+          )}
         </section>
       )}
     </div>

@@ -76,6 +76,7 @@
     "damage": "Schade",
     "technicalWarning": "Technische melding",
     "inspectionTypes": {
+      "checkout": "Vertrekinspectie",
       "departure": "Vertrekinspectie",
       "return": "Retourinspectie"
     },
