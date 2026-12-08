@@ -1,0 +1,53 @@
+{
+  "skipToContent": "Ga naar hoofdinhoud",
+  "groups": {
+    "operate": "Uitvoeren",
+    "assure": "Bewaken"
+  },
+  "items": {
+    "overview": "Overzicht",
+    "fleet": "Wagenpark",
+    "bookings": "Boekingen",
+    "quality": "Datakwaliteit",
+    "knowledge": "Kennis",
+    "integrations": "Integraties",
+    "audit": "Auditgeschiedenis",
+    "users": "Gebruikers",
+    "privacy": "Privacy",
+    "engineering": "Techniek"
+  },
+  "primaryNavLabel": "Hoofdnavigatie",
+  "mobileNavLabel": "Mobiele navigatie",
+  "more": "Meer",
+  "openNavigation": "Navigatie openen",
+  "closeNavigation": "Navigatie sluiten",
+  "sidebarEnvironment": "Demo-omgeving",
+  "sidebarEnvironmentDetail": "Enkel synthetische gegevens",
+  "resetDemoData": "Demogegevens herstellen",
+  "resetConfirmTitle": "Demoreset bevestigen",
+  "resetConfirmBody": "Alle synthetische wijzigingen worden ongedaan gemaakt en de deterministische demogegevens worden hersteld. Je wordt uitgelogd.",
+  "resetting": "Bezig met herstellen…",
+  "resetConfirmYes": "Ja, herstellen",
+  "resetCancel": "Annuleren",
+  "resetFailed": "Demogegevens konden niet hersteld worden.",
+  "searchLabel": "Zoek in {{productName}}",
+  "searchPlaceholder": "Zoek wagenpark, boeking of onderdeel…",
+  "searchShortcutHint": "Ctrl K",
+  "searchSearching": "Zoeken…",
+  "searchUnavailable": "Zoeken is momenteel niet beschikbaar.",
+  "searchNoResults": "Geen resultaten voor \"{{query}}\".",
+  "searchVehicleSummary": "{{make}} {{model}} · {{location}}",
+  "searchSections": {
+    "overview": "Operationeel dashboard",
+    "fleet": "Wagenparkregister",
+    "bookings": "Verhuurboekingen",
+    "quality": "Kwaliteitswerkbank",
+    "knowledge": "Procedureassistent",
+    "integrations": "Automatiserings- en integratiestatus",
+    "audit": "Auditgeschiedenis",
+    "privacy": "Privacybeheer"
+  },
+  "switchRole": "Wissel van rol",
+  "switchRoleTitle": "Wissel van demo-rol",
+  "languageSwitcherLabel": "Taal wijzigen"
+}

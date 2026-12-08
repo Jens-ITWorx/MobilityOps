@@ -1,0 +1,73 @@
+{
+  "eyebrow": "Assure / Grounded knowledge",
+  "title": "Procedure knowledge",
+  "description": "Ask operational questions. Answers are shown only when {{provider}} returns sufficient cited evidence.",
+  "providerDemo": "the demo knowledge base",
+  "providerRagcore": "RAGcore",
+  "providerChecking": "the knowledge source",
+  "providerUnavailable": "the knowledge service",
+  "statusChecking": "Checking knowledge source…",
+  "statusCheckingDetail": "Retrieving the current provider status.",
+  "statusAvailable": "Available",
+  "statusUnavailable": "Unavailable",
+  "proceduresIndexed": "{{count}} procedures indexed",
+  "proceduresIndexUnknown": "Index size is not available through this connection",
+  "proceduresAvailable": "{{count}} managed source procedures available",
+  "technicalDetails": "Technical provider details",
+  "progress": { "retrieving": "Selecting sources", "checking": "Checking evidence", "composing": "Building answer" },
+  "sourceTitles": {
+    "damage-procedure": "Vehicle return damage",
+    "vehicle-availability-procedure": "Restoring vehicle availability",
+    "vehicle-return-procedure": "Registering a vehicle return",
+    "odometer-anomaly-procedure": "Reviewing an odometer anomaly",
+    "checkout-procedure": "Required checkout controls"
+  },
+  "statistics": {
+    "scope": "Language scope: index and source counts apply to the current language; the n8n sync report covers all three languages.",
+    "verifiedIndexed": "exactly matched and actively published in this language",
+    "sourceDocuments": "source documents in this language",
+    "reportedSynced": "sync reported by n8n",
+    "reportedFailed": "sync failures reported",
+    "lastSync": "Latest sync report: {{when}}. Index state is independently checked through each managed source's exact identity and active RAGcore version.",
+    "noSyncReport": "No sync report has been received yet. Index evidence is checked separately through active RAGcore versions."
+  },
+  "providerNote": "This demo answers from a small, fixed set of indexed procedures — not a live RAGcore connection. A live RAGcore backend will later take over the same interface without changing how this page works.",
+  "askHeading": "Ask a procedure question",
+  "askSubheading": "Retrieval → evidence check → grounded answer",
+  "questionLabel": "Question",
+  "questionPlaceholder": "e.g. What must I do when a vehicle returns with damage?",
+  "ask": "Ask",
+  "asking": "Asking…",
+  "askFailed": "Could not reach the knowledge service.",
+  "feedbackFailed": "Could not save feedback.",
+  "suggestedLabel": "Try one:",
+  "suggestedQuestions": [
+    "What must I do when a vehicle returns with damage?",
+    "How do I register a vehicle return?",
+    "When may a vehicle be made available again?",
+    "Who reviews an unusual odometer reading?",
+    "Which checks are required before checkout?"
+  ],
+  "emptyTitle": "Evidence before answers",
+  "emptyDescription": "Ask about returns, damage, inspections or another indexed procedure. {{productName}} will not invent an answer when evidence is missing.",
+  "retrievalFlow": {
+    "question": "Question",
+    "sources": "Sources",
+    "answer": "Answer"
+  },
+  "questionLabelExchange": "Question",
+  "evidenceStates": {
+    "grounded": "Grounded in cited procedures",
+    "insufficient": "Insufficient evidence",
+    "unavailable": "Knowledge service unavailable"
+  },
+  "unavailableBody": "The knowledge service is currently unreachable. Operational features are unaffected — try again later.",
+  "sourceVersion": "v{{version}}",
+  "answeredIn": "Answered in {{seconds}} s",
+  "sourceTechnicalVersion": "Technical source version available in the audit log",
+  "feedbackLabel": "Answer feedback",
+  "feedbackPrompt": "Was this answer useful?",
+  "feedbackThanks": "Feedback saved",
+  "feedbackHelpful": "Yes",
+  "feedbackNotHelpful": "No"
+}

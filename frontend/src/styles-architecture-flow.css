@@ -1,0 +1,77 @@
+.architecture-story { margin-bottom: 26px; padding: 0; overflow: hidden; }
+.architecture-explorer { padding: 18px 22px 22px; background: linear-gradient(180deg, #fff 0%, #fbfcfd 100%); }
+.architecture-zones { display: grid; grid-template-columns: 1fr 3fr 1fr; gap: 12px; margin-bottom: 9px; }
+.architecture-zones > span { min-height: 31px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; font-size: .75rem; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; }
+.architecture-zones svg { width: 13px; height: 13px; }
+.architecture-zones .zone-intent { background: var(--surface-subtle); }
+.architecture-zones .zone-transaction { color: var(--teal-dark); background: var(--teal-pale); border-color: #bfe6df; }
+.architecture-zones .zone-edge { color: var(--info); background: var(--info-pale); border-color: #cfe3ee; }
+.architecture-flow { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+.architecture-step { position: relative; min-width: 0; }
+.architecture-step button { position: relative; width: 100%; min-height: 164px; height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; overflow: hidden; color: var(--ink); text-align: left; background: white; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease, background .18s ease; }
+.architecture-step button::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--line-strong); transition: width .18s ease, background .18s ease; }
+.architecture-step button:hover { border-color: #9fd5ce; box-shadow: 0 10px 24px rgba(15, 23, 42, .07); transform: translateY(-2px); }
+.architecture-step button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.architecture-step.is-active button { background: #fbfffe; border-color: var(--teal); box-shadow: 0 12px 28px rgba(11, 111, 103, .11); transform: translateY(-2px); }
+.architecture-step.is-active button::before { width: 4px; background: var(--teal); }
+.architecture-step-edge.is-active button { background: #fbfdff; border-color: var(--info); box-shadow: 0 12px 28px rgba(53, 100, 128, .11); }
+.architecture-step-edge.is-active button::before { background: var(--info); }
+.architecture-step-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.architecture-step-number { color: var(--teal-dark); font-size: .75rem; font-weight: 850; letter-spacing: .1em; }
+.architecture-step-icon { width: 30px; height: 30px; display: grid; place-items: center; color: var(--teal-dark); background: var(--teal-pale); border-radius: 50%; }
+.architecture-step-icon svg { width: 15px; height: 15px; }
+.architecture-step button > strong { font-size: .875rem; line-height: 1.35; }
+.architecture-step button > small { color: var(--muted); font-size: .8125rem; line-height: 1.45; }
+.architecture-step-meta { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px; margin-top: auto; }
+.architecture-zone-tag { color: var(--muted); font-size: .75rem; font-weight: 800; letter-spacing: .045em; text-transform: uppercase; }
+.architecture-commit-note { padding: 3px 6px; color: var(--info); background: var(--info-pale); border: 1px solid #cfe3ee; border-radius: 999px; font-size: .75rem; font-weight: 800; white-space: nowrap; }
+.architecture-connector { position: absolute; z-index: 4; top: calc(50% - 1px); left: 100%; width: 12px; height: 2px; background: var(--line-strong); pointer-events: none; }
+.architecture-connector::after { content: ""; position: absolute; top: -3px; right: -1px; width: 7px; height: 7px; border-top: 2px solid var(--line-strong); border-right: 2px solid var(--line-strong); transform: rotate(45deg); }
+.architecture-signal { position: absolute; z-index: 2; top: -2px; left: -2px; width: 6px; height: 6px; background: var(--teal); border-radius: 50%; box-shadow: 0 0 0 3px rgba(15, 143, 131, .12); animation: architecture-signal-x 2.4s ease-in-out infinite; }
+.architecture-step:nth-child(2) .architecture-signal { animation-delay: .35s; }
+.architecture-step:nth-child(3) .architecture-signal { animation-delay: .7s; }
+.architecture-step:nth-child(4) .architecture-signal { animation-delay: 1.05s; }
+.architecture-connector.is-commit-boundary { background: var(--info); }
+.architecture-connector.is-commit-boundary::after { border-color: var(--info); }
+.architecture-interaction-hint { margin: 12px 0 8px; color: var(--muted); font-size: .8125rem; text-align: center; }
+.architecture-active-detail { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); gap: 22px; align-items: center; min-height: 142px; padding: 20px 22px; overflow: hidden; background: var(--petrol); border-radius: var(--radius); }
+.architecture-active-detail::after { content: ""; position: absolute; right: -48px; bottom: -78px; width: 190px; height: 190px; border: 1px solid #2d4157; border-radius: 50%; box-shadow: 0 0 0 24px rgba(45, 65, 87, .22), 0 0 0 48px rgba(45, 65, 87, .12); pointer-events: none; }
+.architecture-active-copy, .architecture-active-evidence { position: relative; z-index: 1; }
+.architecture-active-copy > span { color: #5eead4; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.architecture-active-copy h3 { margin: 7px 0 6px; color: white; font-size: 1.06rem; letter-spacing: -.015em; }
+.architecture-active-copy p { max-width: 72ch; margin: 0; color: #bcc9d6; font-size: .8125rem; line-height: 1.6; }
+.architecture-active-evidence { display: grid; gap: 10px; margin: 0; }
+.architecture-active-evidence > div { padding: 10px 12px; background: rgba(255, 255, 255, .055); border: 1px solid #2d4157; border-radius: var(--radius); }
+.architecture-active-evidence dt { color: #8fa2b6; font-size: .75rem; font-weight: 800; letter-spacing: .075em; text-transform: uppercase; }
+.architecture-active-evidence dd { display: flex; flex-wrap: wrap; gap: 6px; margin: 5px 0 0; color: white; font-size: .8125rem; font-weight: 700; }
+.architecture-active-evidence dd span { padding: 4px 7px; color: #d8e5ee; background: rgba(94, 234, 212, .08); border: 1px solid rgba(94, 234, 212, .18); border-radius: 999px; }
+
+@keyframes architecture-signal-x { 0%, 20% { opacity: 0; transform: translateX(0); } 35% { opacity: 1; } 80% { opacity: 1; transform: translateX(10px); } 100% { opacity: 0; transform: translateX(10px); } }
+@keyframes architecture-signal-y { 0%, 20% { opacity: 0; transform: translateY(0); } 35% { opacity: 1; } 80% { opacity: 1; transform: translateY(10px); } 100% { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .architecture-signal { animation: none; }
+}
+
+@media (max-width: 1180px) {
+  .architecture-explorer { padding: 14px; }
+  .architecture-zones { display: none; }
+  .architecture-flow { grid-template-columns: 1fr; gap: 12px; padding: 0; }
+  .architecture-step button { min-height: 112px; padding: 14px 16px; }
+  .architecture-step button > small { max-width: 64ch; }
+  .architecture-connector { top: 100%; left: 27px; width: 2px; height: 12px; }
+  .architecture-connector::after { top: auto; right: -3px; bottom: -1px; transform: rotate(135deg); }
+  .architecture-signal { top: -2px; left: -2px; animation-name: architecture-signal-y; }
+  .architecture-active-detail { grid-template-columns: 1fr; gap: 16px; }
+}
+
+@media (max-width: 700px) {
+  .architecture-active-detail { min-height: 0; padding: 18px; }
+  .architecture-active-detail::after { opacity: .6; }
+  .architecture-active-evidence dd { display: grid; }
+}
+
+@media (forced-colors: active) {
+  .architecture-step.is-active button { outline: 2px solid Highlight; outline-offset: 2px; }
+  .architecture-signal, .architecture-active-detail::after { display: none; }
+}

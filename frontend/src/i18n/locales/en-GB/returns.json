@@ -1,0 +1,82 @@
+{
+  "progress": {
+    "capture": "Capture",
+    "review": "Review",
+    "result": "Result",
+    "ariaLabel": "Return registration progress"
+  },
+  "capture": {
+    "heading": "Register vehicle return",
+    "description": "Record the hand-back condition. The next step evaluates the exact operational consequences before anything is committed.",
+    "endOdometer": "End odometer (km)",
+    "fuelLevel": "Fuel level (%)",
+    "conditionLegend": "Vehicle condition",
+    "cleanlinessOk": "Cleanliness acceptable",
+    "damageReported": "Damage reported",
+    "technicalWarning": "Technical warning",
+    "notes": "Notes",
+    "evaluating": "Evaluating…",
+    "reviewReturn": "Review return"
+  },
+  "review": {
+    "heading": "Review return impact",
+    "description": "This is the server's authoritative evaluation of what committing will do — confirm before it updates fleet state and queues automation.",
+    "odometer": "Odometer",
+    "fuel": "Fuel",
+    "cleanliness": "Cleanliness",
+    "cleanlinessAccepted": "Accepted",
+    "cleanlinessFollowUp": "Follow-up needed",
+    "damage": "Damage",
+    "damageReported": "Reported",
+    "damageNone": "None reported",
+    "technicalWarning": "Technical warning",
+    "technicalWarningReported": "Reported",
+    "technicalWarningNone": "None reported",
+    "expectedState": "Expected fleet state:",
+    "odometerRegressionWarning": "Submitted odometer ({{submitted}} km) is below the canonical reading ({{canonical}} km). The canonical odometer will not change, and a data-quality issue will be opened.",
+    "nextBookingRisk": "Next booking {{ref}} starts {{when}} — may be affected by this return.",
+    "nextBookingLowRisk": "Next booking {{ref}} starts {{when}} — low risk.",
+    "reasonCodes": {
+      "returnBlockedDamageAndTechnical": "Both damage and a technical warning were reported on this return.",
+      "returnBlockedDamage": "Damage was reported on this return.",
+      "returnBlockedTechnicalWarning": "A technical warning was reported on this return.",
+      "returnServiceThresholdReached": "The odometer reading has reached the {{threshold_km}} km service threshold.",
+      "returnRoutedToCleaning": "No damage, technical warning or service threshold reached; the vehicle goes to cleaning."
+    },
+    "commitList": {
+      "inspection": "Create a return inspection",
+      "updateAtomic": "Update the booking and vehicle atomically",
+      "queueAutomation": "Queue automation after the local commit"
+    },
+    "editDetails": "Edit details",
+    "registering": "Registering…",
+    "confirmReturn": "Confirm return"
+  },
+  "result": {
+    "committedLocally": "Committed locally",
+    "heading": "Return registered",
+    "inspection": "Inspection",
+    "resultingStatus": "Resulting vehicle status",
+    "qualityIssue": "Quality issue",
+    "noneCreated": "None created",
+    "automationEvent": "Automation job",
+    "queuedForDelivery": "Queued for delivery ({{ref}}) — local commit succeeded; automation delivery is asynchronous and not yet confirmed.",
+    "nextBookingRisk": "Next booking risk",
+    "nextBookingRiskValue": "{{ref}} {{status}}",
+    "atRisk": "— may be affected",
+    "lowRisk": "— low risk",
+    "noUpcomingBooking": "No upcoming booking for this vehicle",
+    "odometerRegressionNotice": "The submitted odometer reading was below the vehicle's canonical odometer. It was recorded as-is; the canonical odometer was not changed, and a data-quality issue was opened for review.",
+    "viewVehicle": "View vehicle {{ref}}",
+    "viewAutomation": "View automation status",
+    "viewAudit": "View audit trail",
+    "viewTrace": "Trace the complete operation",
+    "continueDemo": "Continue the demo"
+  },
+  "scenario": {
+    "ariaLabel": "Demo scenario",
+    "title": "Demo scenario: odometer anomaly",
+    "body": "This vehicle currently reads {{odometer}} km. The form below is pre-filled with a return reading below that — a sign of a data-entry mistake or a mixed-up vehicle. Confirm the return to see how {{productName}} detects and handles this.",
+    "preparing": "Preparing scenario…"
+  }
+}

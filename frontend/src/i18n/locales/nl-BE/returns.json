@@ -1,0 +1,82 @@
+{
+  "progress": {
+    "capture": "Vastleggen",
+    "review": "Nakijken",
+    "result": "Resultaat",
+    "ariaLabel": "Voortgang retourregistratie"
+  },
+  "capture": {
+    "heading": "Voertuigretour registreren",
+    "description": "Leg de staat bij inlevering vast. De volgende stap evalueert de exacte operationele gevolgen voor er iets wordt bevestigd.",
+    "endOdometer": "Eindkilometerstand (km)",
+    "fuelLevel": "Brandstofniveau (%)",
+    "conditionLegend": "Voertuigstaat",
+    "cleanlinessOk": "Netheid aanvaardbaar",
+    "damageReported": "Schade gemeld",
+    "technicalWarning": "Technische melding",
+    "notes": "Notities",
+    "evaluating": "Evalueren…",
+    "reviewReturn": "Retour nakijken"
+  },
+  "review": {
+    "heading": "Retourimpact nakijken",
+    "description": "Dit is de gezaghebbende serverevaluatie van wat bevestigen zal doen — controleer dit voor het de wagenparkstatus bijwerkt en automatisering start.",
+    "odometer": "Kilometerstand",
+    "fuel": "Brandstof",
+    "cleanliness": "Netheid",
+    "cleanlinessAccepted": "Aanvaard",
+    "cleanlinessFollowUp": "Opvolging nodig",
+    "damage": "Schade",
+    "damageReported": "Gemeld",
+    "damageNone": "Niet gemeld",
+    "technicalWarning": "Technische melding",
+    "technicalWarningReported": "Gemeld",
+    "technicalWarningNone": "Niet gemeld",
+    "expectedState": "Verwachte wagenparkstatus:",
+    "odometerRegressionWarning": "De ingevoerde kilometerstand ({{submitted}} km) ligt onder de laatst bevestigde stand ({{canonical}} km). De laatst bevestigde kilometerstand wijzigt niet en er wordt een datakwaliteitsprobleem geopend.",
+    "nextBookingRisk": "Volgende boeking {{ref}} start {{when}} — mogelijk beïnvloed door deze retour.",
+    "nextBookingLowRisk": "Volgende boeking {{ref}} start {{when}} — laag risico.",
+    "reasonCodes": {
+      "returnBlockedDamageAndTechnical": "Zowel schade als een technische melding werden gemeld bij deze retour.",
+      "returnBlockedDamage": "Er werd schade gemeld bij deze retour.",
+      "returnBlockedTechnicalWarning": "Er werd een technische melding gemeld bij deze retour.",
+      "returnServiceThresholdReached": "De kilometerstand heeft de onderhoudsdrempel van {{threshold_km}} km bereikt.",
+      "returnRoutedToCleaning": "Geen schade, technische melding of onderhoudsdrempel; het voertuig gaat naar reiniging."
+    },
+    "commitList": {
+      "inspection": "Retourinspectie aanmaken",
+      "updateAtomic": "Boeking en voertuig atomair bijwerken",
+      "queueAutomation": "Automatisering inplannen na de lokale verwerking"
+    },
+    "editDetails": "Gegevens bewerken",
+    "registering": "Registreren…",
+    "confirmReturn": "Retour bevestigen"
+  },
+  "result": {
+    "committedLocally": "Lokaal verwerkt",
+    "heading": "Retour geregistreerd",
+    "inspection": "Inspectie",
+    "resultingStatus": "Resulterende wagenparkstatus",
+    "qualityIssue": "Datakwaliteitsprobleem",
+    "noneCreated": "Geen aangemaakt",
+    "automationEvent": "Automatiseringsopdracht",
+    "queuedForDelivery": "Klaargezet voor verwerking ({{ref}}) — lokale verwerking gelukt; aflevering via automatisering gebeurt asynchroon en is nog niet bevestigd.",
+    "nextBookingRisk": "Risico volgende boeking",
+    "nextBookingRiskValue": "{{ref}} {{status}}",
+    "atRisk": "— mogelijk beïnvloed",
+    "lowRisk": "— laag risico",
+    "noUpcomingBooking": "Geen aankomende boeking voor dit voertuig",
+    "odometerRegressionNotice": "De ingevoerde kilometerstand lag onder de laatst bevestigde stand van het voertuig. Ze werd zo geregistreerd; de laatst bevestigde kilometerstand is niet gewijzigd en er is een datakwaliteitsprobleem geopend ter controle.",
+    "viewVehicle": "Voertuig {{ref}} bekijken",
+    "viewAutomation": "Automatiseringsstatus bekijken",
+    "viewAudit": "Auditgeschiedenis bekijken",
+    "viewTrace": "Volledige verwerking volgen",
+    "continueDemo": "Ga verder met de demo"
+  },
+  "scenario": {
+    "ariaLabel": "Demonstratiescenario",
+    "title": "Demonstratiescenario: afwijkende kilometerstand",
+    "body": "Dit voertuig staat momenteel op {{odometer}} km. Het onderstaande formulier is vooraf ingevuld met een retourstand die daaronder ligt — een teken van een foutieve invoer of een verwisseld voertuig. Bevestig de retour om te zien hoe {{productName}} dit detecteert en afhandelt.",
+    "preparing": "Scenario voorbereiden…"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "list": {
+    "eyebrow": "Fleet / Registry",
+    "title": "Vehicle fleet",
+    "description": "Live operational state, location and service readiness.",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Reference, make or location",
+    "statusLabel": "Status",
+    "statusAll": "All statuses",
+    "attentionOnly": "Attention only",
+    "locationFilter": "Location",
+    "locationPlaceholder": "Exact operating location",
+    "serviceDue": "Service overdue",
+    "serviceRemaining": "{{count}} km remaining",
+    "attentionReasons": {
+      "blocked_status": "Blocked status",
+      "service_due": "Service overdue",
+      "data_quality": "Open quality issue"
+    },
+    "loading": "Loading fleet registry…",
+    "empty": "No vehicles found",
+    "emptyDetail": "Adjust the current fleet filters.",
+    "noMatch": "No matching vehicles",
+    "noMatchDetail": "Try a broader search term.",
+    "unavailable": "Vehicle list is unavailable right now.",
+    "count": "{{count}} vehicles",
+    "persisted": "Persisted fleet data",
+    "columns": {
+      "reference": "Reference",
+      "makeModel": "Make / model",
+      "location": "Location",
+      "status": "Status",
+      "odometer": "Odometer (km)",
+      "service": "Service",
+      "nextBooking": "Next booking",
+      "attention": "Attention"
+    },
+    "needsAttention": "Needs attention"
+  },
+  "statuses": {
+    "available": "available",
+    "rented": "rented",
+    "cleaning": "cleaning",
+    "maintenance": "maintenance",
+    "blocked": "blocked"
+  },
+  "detail": {
+    "backLink": "Fleet registry",
+    "eyebrow": "Fleet / Vehicle record",
+    "notFound": "This vehicle could not be found.",
+    "loading": "Loading vehicle record…",
+    "needsAttention": "Needs attention",
+    "tabs": {
+      "overview": "Overview",
+      "bookings": "Bookings",
+      "inspections": "Inspections",
+      "maintenance": "Maintenance",
+      "quality": "Quality"
+    },
+    "tabsAriaLabel": "Vehicle sections",
+    "overview": {
+      "registration": "Registration",
+      "modelYear": "Model year",
+      "location": "Location",
+      "odometer": "Odometer",
+      "nextService": "Next service",
+      "active": "Active"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "noBookings": "No bookings recorded.",
+    "noInspections": "No inspections recorded.",
+    "noMaintenance": "No maintenance records.",
+    "noQualityIssues": "No quality issues recorded.",
+    "fuel": "Fuel {{percent}}%",
+    "damage": "Damage",
+    "technicalWarning": "Technical warning",
+    "inspectionTypes": {
+      "departure": "Departure inspection",
+      "return": "Return inspection"
+    },
+    "maintenanceCategories": {
+      "periodic_service": "Periodic service",
+      "repair": "Repair",
+      "inspection": "Technical inspection",
+      "tyres": "Tyres",
+      "other": "Other"
+    }
+  },
+  "maintenance": { "actionsTitle": "Maintenance actions", "actionsDescription": "Record completed work or release a safe vehicle back into service.", "add": "Record maintenance", "date": "Date", "odometer": "Odometer", "category": "Category", "nextService": "Next service (km)", "summary": "Work completed", "cancel": "Cancel", "save": "Save maintenance", "saving": "Saving…", "failed": "Maintenance could not be saved.", "releaseReason": "Release reason", "releasePlaceholder": "Which check confirms the vehicle is safe for service?", "release": "Release vehicle", "releaseFailed": "The vehicle cannot be released yet." }
+}

@@ -1,0 +1,91 @@
+{
+  "list": {
+    "eyebrow": "Wagenpark / Register",
+    "title": "Wagenpark",
+    "description": "Live operationele status, locatie en onderhoudsgereedheid.",
+    "searchLabel": "Zoeken",
+    "searchPlaceholder": "Referentie, merk of locatie",
+    "statusLabel": "Status",
+    "statusAll": "Alle statussen",
+    "attentionOnly": "Enkel aandachtspunten",
+    "locationFilter": "Locatie",
+    "locationPlaceholder": "Exacte standplaats",
+    "serviceDue": "Onderhoud vervallen",
+    "serviceRemaining": "{{count}} km resterend",
+    "attentionReasons": {
+      "blocked_status": "Geblokkeerde status",
+      "service_due": "Onderhoud vervallen",
+      "data_quality": "Open kwaliteitsprobleem"
+    },
+    "loading": "Wagenparkregister laden…",
+    "empty": "Geen voertuigen gevonden",
+    "emptyDetail": "Pas de huidige wagenparkfilters aan.",
+    "noMatch": "Geen overeenkomende voertuigen",
+    "noMatchDetail": "Probeer een bredere zoekterm.",
+    "unavailable": "Wagenparklijst is momenteel niet beschikbaar.",
+    "count": "{{count}} voertuigen",
+    "persisted": "Persistente wagenparkgegevens",
+    "columns": {
+      "reference": "Referentie",
+      "makeModel": "Merk / model",
+      "location": "Locatie",
+      "status": "Status",
+      "odometer": "Kilometerstand (km)",
+      "service": "Onderhoud",
+      "nextBooking": "Volgende boeking",
+      "attention": "Aandacht"
+    },
+    "needsAttention": "Vraagt aandacht"
+  },
+  "statuses": {
+    "available": "beschikbaar",
+    "rented": "verhuurd",
+    "cleaning": "reiniging",
+    "maintenance": "onderhoud",
+    "blocked": "geblokkeerd"
+  },
+  "detail": {
+    "backLink": "Wagenparkregister",
+    "eyebrow": "Wagenpark / Voertuigrecord",
+    "notFound": "Dit voertuig kon niet gevonden worden.",
+    "loading": "Voertuigrecord laden…",
+    "needsAttention": "Vraagt aandacht",
+    "tabs": {
+      "overview": "Overzicht",
+      "bookings": "Boekingen",
+      "inspections": "Inspecties",
+      "maintenance": "Onderhoud",
+      "quality": "Kwaliteit"
+    },
+    "tabsAriaLabel": "Voertuigonderdelen",
+    "overview": {
+      "registration": "Kenteken",
+      "modelYear": "Bouwjaar",
+      "location": "Locatie",
+      "odometer": "Kilometerstand",
+      "nextService": "Volgende onderhoudsbeurt",
+      "active": "Actief"
+    },
+    "yes": "Ja",
+    "no": "Nee",
+    "noBookings": "Geen boekingen geregistreerd.",
+    "noInspections": "Geen inspecties geregistreerd.",
+    "noMaintenance": "Geen onderhoudsgegevens.",
+    "noQualityIssues": "Geen kwaliteitsproblemen geregistreerd.",
+    "fuel": "Brandstof {{percent}}%",
+    "damage": "Schade",
+    "technicalWarning": "Technische melding",
+    "inspectionTypes": {
+      "departure": "Vertrekinspectie",
+      "return": "Retourinspectie"
+    },
+    "maintenanceCategories": {
+      "periodic_service": "Periodiek onderhoud",
+      "repair": "Herstelling",
+      "inspection": "Technische inspectie",
+      "tyres": "Banden",
+      "other": "Overig"
+    }
+  },
+  "maintenance": { "actionsTitle": "Onderhoudsacties", "actionsDescription": "Registreer uitgevoerd werk of geef een veilig voertuig opnieuw vrij.", "add": "Onderhoud registreren", "date": "Datum", "odometer": "Kilometerstand", "category": "Categorie", "nextService": "Volgend onderhoud (km)", "summary": "Uitgevoerd werk", "cancel": "Annuleren", "save": "Onderhoud opslaan", "saving": "Opslaan…", "failed": "Het onderhoud kon niet worden opgeslagen.", "releaseReason": "Reden voor vrijgave", "releasePlaceholder": "Welke controle bevestigt dat het voertuig veilig inzetbaar is?", "release": "Voertuig vrijgeven", "releaseFailed": "Het voertuig kan nog niet worden vrijgegeven." }
+}

@@ -1,0 +1,53 @@
+{
+  "skipToContent": "Aller au contenu principal",
+  "groups": {
+    "operate": "Exploiter",
+    "assure": "Assurer"
+  },
+  "items": {
+    "overview": "Aperçu",
+    "fleet": "Flotte",
+    "bookings": "Réservations",
+    "quality": "Qualité des données",
+    "knowledge": "Connaissances",
+    "integrations": "Intégrations",
+    "audit": "Piste d'audit",
+    "users": "Utilisateurs",
+    "privacy": "Confidentialité",
+    "engineering": "Ingénierie"
+  },
+  "primaryNavLabel": "Navigation principale",
+  "mobileNavLabel": "Navigation mobile",
+  "more": "Plus",
+  "openNavigation": "Ouvrir la navigation",
+  "closeNavigation": "Fermer la navigation",
+  "sidebarEnvironment": "Environnement de démo",
+  "sidebarEnvironmentDetail": "Données synthétiques uniquement",
+  "resetDemoData": "Réinitialiser les données de démo",
+  "resetConfirmTitle": "Confirmer la réinitialisation",
+  "resetConfirmBody": "Toutes les modifications synthétiques seront annulées et les données de démo déterministes restaurées. Vous serez déconnecté.",
+  "resetting": "Réinitialisation…",
+  "resetConfirmYes": "Oui, réinitialiser",
+  "resetCancel": "Annuler",
+  "resetFailed": "Impossible de réinitialiser les données de démo.",
+  "searchLabel": "Rechercher dans {{productName}}",
+  "searchPlaceholder": "Rechercher flotte, réservation ou section…",
+  "searchShortcutHint": "Ctrl K",
+  "searchSearching": "Recherche…",
+  "searchUnavailable": "La recherche est momentanément indisponible.",
+  "searchNoResults": "Aucun résultat pour « {{query}} ».",
+  "searchVehicleSummary": "{{make}} {{model}} · {{location}}",
+  "searchSections": {
+    "overview": "Tableau de bord opérationnel",
+    "fleet": "Registre de la flotte",
+    "bookings": "Réservations de location",
+    "quality": "Atelier qualité",
+    "knowledge": "Assistant de procédures",
+    "integrations": "Statut d'automatisation et d'intégration",
+    "audit": "Historique d’audit",
+    "privacy": "Gestion de la confidentialité"
+  },
+  "switchRole": "Changer de rôle",
+  "switchRoleTitle": "Changer de rôle de démo",
+  "languageSwitcherLabel": "Changer de langue"
+}

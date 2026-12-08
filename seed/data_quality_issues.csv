@@ -1,0 +1,22 @@
+public_ref,rule_type,entity_ref,related_ref,severity,status,evidence
+DQ-DEMO-DUPLICATE,possible_duplicate_customer,CUS-0012,CUS-0178,high,open,exact email; exact phone; exact postal code; similar name
+DQ-DEMO-OVERLAP,booking_overlap,MO-016,BK-DEMO-OVERLAP-A|BK-DEMO-OVERLAP-B,high,open,controlled legacy import overlap
+DQ-DEMO-STATUS,vehicle_status_conflict,MO-016,,high,open,vehicle marked available while reserved bookings conflict
+DQ-DEMO-ATTENTION,missing_required_field,MO-031,BK-DEMO-NEXT,high,open,near-future booking; required operational inspection missing
+DQ-0005,vehicle_status_conflict,MO-036,,high,open,Recommended status: maintenance (44660 km reported against a 44000 km service threshold)
+DQ-0006,missing_required_field,MO-043,,low,open,Missing: location
+DQ-0007,odometer_regression,MO-050,,medium,open,"Return inspection INSP-0007 recorded 51700 km, below the 51892 km recorded by earlier inspection INSP-0057."
+DQ-0008,vehicle_status_conflict,MO-007,,high,open,Recommended status: available (marked rented with no active booking)
+DQ-0009,missing_required_field,MO-014,,low,open,Missing: location
+DQ-0010,odometer_regression,MO-021,,medium,open,"Return inspection INSP-0010 recorded 31150 km, below the 31298 km recorded by earlier inspection INSP-0060."
+DQ-0011,vehicle_status_conflict,MO-028,,high,open,Recommended status: maintenance (38959 km reported against a 38000 km service threshold)
+DQ-0012,missing_required_field,MO-035,,low,resolved,Missing: registration_number
+DQ-0013,missing_required_field,MO-042,,low,resolved,Missing: location
+DQ-0014,missing_required_field,MO-049,,low,resolved,Missing: registration_number
+DQ-0015,missing_required_field,MO-006,,low,resolved,Missing: location
+DQ-0016,missing_required_field,MO-009,,medium,open,Missing: location
+DQ-0017,missing_required_field,MO-025,,medium,open,Missing: location
+DQ-0018,missing_required_field,MO-026,,medium,open,Missing: registration_number
+DQ-0019,missing_required_field,MO-041,,medium,open,Missing: location
+DQ-0020,missing_required_field,MO-045,,medium,open,Missing: location
+DQ-0021,missing_required_field,MO-049,,medium,open,Missing: location

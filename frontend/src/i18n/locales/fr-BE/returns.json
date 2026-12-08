@@ -1,0 +1,82 @@
+{
+  "progress": {
+    "capture": "Saisie",
+    "review": "Vérification",
+    "result": "Résultat",
+    "ariaLabel": "Progression de l'enregistrement du retour"
+  },
+  "capture": {
+    "heading": "Enregistrer le retour du véhicule",
+    "description": "Enregistrez l'état à la restitution. L'étape suivante évalue les conséquences opérationnelles exactes avant toute validation.",
+    "endOdometer": "Kilométrage de retour (km)",
+    "fuelLevel": "Niveau de carburant (%)",
+    "conditionLegend": "État du véhicule",
+    "cleanlinessOk": "Propreté acceptable",
+    "damageReported": "Dommage signalé",
+    "technicalWarning": "Avertissement technique",
+    "notes": "Notes",
+    "evaluating": "Évaluation…",
+    "reviewReturn": "Vérifier le retour"
+  },
+  "review": {
+    "heading": "Vérifier l'impact du retour",
+    "description": "Ceci est l'évaluation faisant autorité du serveur sur ce que la validation entraînera — confirmez avant la mise à jour de l'état de la flotte et le déclenchement de l'automatisation.",
+    "odometer": "Kilométrage",
+    "fuel": "Carburant",
+    "cleanliness": "Propreté",
+    "cleanlinessAccepted": "Acceptée",
+    "cleanlinessFollowUp": "Suivi nécessaire",
+    "damage": "Dommage",
+    "damageReported": "Signalé",
+    "damageNone": "Aucun signalé",
+    "technicalWarning": "Avertissement technique",
+    "technicalWarningReported": "Signalé",
+    "technicalWarningNone": "Aucun signalé",
+    "expectedState": "État de flotte attendu :",
+    "odometerRegressionWarning": "Le kilométrage saisi ({{submitted}} km) est inférieur au relevé de référence ({{canonical}} km). Le kilométrage de référence ne changera pas et un problème de qualité des données sera ouvert.",
+    "nextBookingRisk": "La prochaine réservation {{ref}} débute {{when}} — peut être affectée par ce retour.",
+    "nextBookingLowRisk": "La prochaine réservation {{ref}} débute {{when}} — risque faible.",
+    "reasonCodes": {
+      "returnBlockedDamageAndTechnical": "Des dégâts et une alerte technique ont tous deux été signalés lors de ce retour.",
+      "returnBlockedDamage": "Des dégâts ont été signalés lors de ce retour.",
+      "returnBlockedTechnicalWarning": "Une alerte technique a été signalée lors de ce retour.",
+      "returnServiceThresholdReached": "Le kilométrage a atteint le seuil d'entretien de {{threshold_km}} km.",
+      "returnRoutedToCleaning": "Aucun dégât, alerte technique ou seuil d'entretien atteint ; le véhicule part en nettoyage."
+    },
+    "commitList": {
+      "inspection": "Créer une inspection de retour",
+      "updateAtomic": "Mettre à jour la réservation et le véhicule de façon atomique",
+      "queueAutomation": "Planifier l'automatisation après la validation locale"
+    },
+    "editDetails": "Modifier les détails",
+    "registering": "Enregistrement…",
+    "confirmReturn": "Confirmer le retour"
+  },
+  "result": {
+    "committedLocally": "Validé localement",
+    "heading": "Retour enregistré",
+    "inspection": "Inspection",
+    "resultingStatus": "Statut de véhicule résultant",
+    "qualityIssue": "Problème de qualité",
+    "noneCreated": "Aucun créé",
+    "automationEvent": "Tâche d'automatisation",
+    "queuedForDelivery": "En attente de traitement ({{ref}}) — validation locale réussie ; la livraison par automatisation est asynchrone et pas encore confirmée.",
+    "nextBookingRisk": "Risque prochaine réservation",
+    "nextBookingRiskValue": "{{ref}} {{status}}",
+    "atRisk": "— peut être affectée",
+    "lowRisk": "— risque faible",
+    "noUpcomingBooking": "Aucune réservation à venir pour ce véhicule",
+    "odometerRegressionNotice": "Le kilométrage saisi était inférieur au kilométrage de référence du véhicule. Il a été enregistré tel quel ; le kilométrage de référence n'a pas changé et un problème de qualité des données a été ouvert pour examen.",
+    "viewVehicle": "Voir le véhicule {{ref}}",
+    "viewAutomation": "Voir le statut d'automatisation",
+    "viewAudit": "Voir la piste d'audit",
+    "viewTrace": "Suivre l'opération complète",
+    "continueDemo": "Poursuivre la démo"
+  },
+  "scenario": {
+    "ariaLabel": "Scénario de démo",
+    "title": "Scénario de démo : anomalie de kilométrage",
+    "body": "Ce véhicule affiche actuellement {{odometer}} km. Le formulaire ci-dessous est pré-rempli avec un relevé de retour inférieur — signe d'une erreur de saisie ou d'un véhicule confondu. Confirmez le retour pour voir comment {{productName}} détecte et traite cela.",
+    "preparing": "Préparation du scénario…"
+  }
+}

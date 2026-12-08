@@ -1,0 +1,49 @@
+{
+  "orgName": "Northstar Mobility",
+  "brandTagline": "Control Centre",
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "retry": "Retry",
+    "reset": "Reset",
+    "yes": "Yes",
+    "no": "No",
+    "viewDetails": "View details",
+    "technicalDetails": "Technical details"
+  },
+  "status": {
+    "loading": "Loading…",
+    "saving": "Saving…",
+    "error": "Something went wrong",
+    "success": "Success",
+    "noResults": "No results"
+  },
+  "pagination": {
+    "label": "Page navigation",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{total}}"
+  },
+  "states": {
+    "loadingDefault": "Loading workspace…",
+    "errorTitle": "We couldn't load this workspace."
+  },
+  "timezone": "Europe/Brussels",
+  "language": {
+    "label": "Language",
+    "nl-BE": "Nederlands",
+    "en-GB": "English",
+    "fr-BE": "Français"
+  },
+  "footer": {
+    "productLine": "{{productName}} Demo",
+    "locale": "Europe/Brussels · Synthetic demo data"
+  },
+  "demo": {
+    "syntheticBadge": "Synthetic demo"
+  }
+}

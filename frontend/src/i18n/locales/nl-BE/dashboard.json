@@ -1,0 +1,85 @@
+{
+  "eyebrow": "Uitvoeren / Live overzicht",
+  "greeting": {
+    "morning": "Goedemorgen",
+    "afternoon": "Goedemiddag",
+    "evening": "Goedenavond",
+    "night": "Welkom terug"
+  },
+  "greetingBody": {
+    "morning": "Hier is de status van je wagenpark voor vandaag.",
+    "afternoon": "Hier is het actuele overzicht van je wagenpark.",
+    "evening": "Hier is het overzicht van je wagenpark voor vanavond.",
+    "night": "Hier is het laatste overzicht van je wagenpark."
+  },
+  "description": "Beschikbaarheid, uitzonderingen en overdrachten doorheen de huidige werking.",
+  "viewFleet": "Wagenpark bekijken",
+  "demoStart": {
+    "title": "Probeer een demonstratiescenario",
+    "readyCount": "{{ready}} van {{total}} scenario's klaar voor demo.",
+    "readyCountFallback": "Vijf afgebakende scenario's.",
+    "startGuide": "Start demo-gids",
+    "resumeGuide": "Verder met demo-gids ({{current}}/{{total}})",
+    "viewScenarios": "Bekijk scenario's"
+  },
+  "readiness": {
+    "title": "Wagenparkstatus",
+    "description": "Live vanuit persistente voertuigstatus",
+    "openFleet": "Wagenpark openen",
+    "available": "Beschikbaar",
+    "rented": "Verhuurd",
+    "cleaning": "Reiniging",
+    "maintenance": "Onderhoud",
+    "blocked": "Geblokkeerd"
+  },
+  "attention": {
+    "title": "Aandachtspunten",
+    "description": "{{openIssues}} open datakwaliteitsproblemen · {{workflowExceptions}} automatiseringsuitzonderingen",
+    "reviewQueue": "Wachtrij bekijken",
+    "remaining_one": "Nog één aandachtspunt",
+    "remaining_other": "Nog {{count}} aandachtspunten",
+    "remainingHint": "Open de volledige werklijst",
+    "filterPlaceholder": "Filter aandachtspunten…",
+    "filterAriaLabel": "Zoek in aandachtspunten",
+    "severityAll": "Alle ernst",
+    "severityHigh": "Kritiek",
+    "severityMedium": "Waarschuwing",
+    "severityLow": "Info",
+    "severityAriaLabel": "Ernst",
+    "tierNow": "Nu behandelen",
+    "tierToday": "Vandaag opvolgen",
+    "tierLater": "Later controleren",
+    "empty": "Geen aandachtspunten voor dit filter.",
+    "openRecord": "Open {{title}}"
+  },
+  "movements": {
+    "title": "Bewegingen vandaag",
+    "description": "Vertrekken en retours in Europa/Brussel",
+    "allBookings": "Alle boekingen",
+    "empty": "Geen bewegingen gepland vandaag.",
+    "departure": "vertrek",
+    "return": "retour",
+    "openBooking": "Open boeking {{ref}}"
+  },
+  "integrationPulse": {
+    "title": "Integratiestatus",
+    "description": "Actuele evidentie van gekoppelde diensten",
+    "systemDetail": "Systeemdetail",
+    "n8nTitle": "n8n-aflevering",
+    "n8nSummary": "{{succeeded}} geslaagd · {{failed}} mislukt",
+    "n8nLatest": "Meest recente gebeurtenis {{ref}}",
+    "n8nNoEvidence": "Geen automatiseringsevidentie geregistreerd",
+    "knowledgeTitle": "Kennisassistent",
+    "knowledgeSummary": "{{count}} procedures geïndexeerd",
+    "knowledgeIndexUnknown": "{{count}} kennisbronnen · indexomvang niet verifieerbaar",
+    "knowledgeUnavailable": "Statuscontrole niet beschikbaar",
+    "mcpTitle": "MCP Hub",
+    "mcpEnabled": "Registratie ingeschakeld",
+    "mcpNotConnected": "Nog niet gekoppeld"
+  },
+  "recent": {
+    "title": "Recente activiteit",
+    "description": "Laatst geauditeerde workflowwijzigingen",
+    "empty": "Geen automatiseringsactiviteit geregistreerd."
+  }
+}

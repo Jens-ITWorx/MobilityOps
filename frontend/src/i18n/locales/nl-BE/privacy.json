@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Bewaken / Governance",
+  "title": "Privacybeheer",
+  "description": "Exporteer persoonsgegevens, bewaak bewaartermijnen en anonimiseer veilig met een volledig auditspoor.",
+  "managerOnly": "Deze governancefuncties zijn uitsluitend beschikbaar voor Operationsmanagers.",
+  "loading": "Privacybeleid laden…",
+  "error": "De privacyactie kon niet worden uitgevoerd. Controleer de referentie en bewaartermijn.",
+  "policyTitle": "Bewaarbeleid",
+  "totalCustomers": "Klanten",
+  "eligibleCustomers": "Anonimiseerbaar",
+  "anonymizedCustomers": "Geanonimiseerd",
+  "bookingRetention": "Minimum boekingsretentie",
+  "auditRetention": "Auditretentie",
+  "days_one": "{{count}} dag",
+  "days_other": "{{count}} dagen",
+  "customerRef": "Klantreferentie",
+  "exports": {"title":"Gegevensexport","detail":"Download een klantdossier als JSON of een begrensde auditexport als CSV. Elke export wordt gelogd.","customer":"Klantdossier downloaden","audit":"Audit CSV downloaden"},
+  "anonymize": {"title":"Klant anonimiseren","detail":"Onomkeerbaar. Actieve boekingen en boekingen jonger dan {{days}} dagen blokkeren deze actie.","reason":"Gemotiveerde reden","confirmation":"Typ {{ref}} ter bevestiging","submit":"Definitief anonimiseren","working":"Anonimiseren…","anonymized":"{{ref}} is geanonimiseerd.","already_anonymized":"{{ref}} was al geanonimiseerd."}
+}

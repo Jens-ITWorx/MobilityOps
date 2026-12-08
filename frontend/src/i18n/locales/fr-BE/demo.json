@@ -1,0 +1,270 @@
+{
+  "badge": {
+    "trigger": "Démo synthétique",
+    "dialogLabel": "À propos de cet environnement de démo",
+    "close": "Fermer",
+    "orgIntro": "<strong>{{orgName}}</strong> est une organisation fictive. Tous les noms, véhicules et réservations sont synthétiques.",
+    "orgIntroFallback": "Tous les noms, véhicules et réservations de cet environnement sont synthétiques.",
+    "realWorkflows": "Les workflows, contrôles et l'automatisation sont réellement implémentés — seules les données sont inventées.",
+    "lastReset": "Dernière réinitialisation : <strong>{{when}}</strong> · cet environnement peut être réinitialisé à tout moment.",
+    "aboutLink": "À propos de cette démo",
+    "unknown": "inconnu"
+  },
+  "guide": {
+    "dialogLabel": "Démo guidée",
+    "trigger": "Guide de démo",
+    "kicker": "Démo guidée · étape {{current}} sur {{total}}",
+    "whatYouWillSee": "Ce que vous allez voir",
+    "whyItMatters": "Pourquoi c'est important",
+    "startAction": "Pour commencer",
+    "expectedOutcome": "Résultat attendu",
+    "goToStep": "Aller à cette étape",
+    "next": "Suivant",
+    "finish": "Terminer la démo",
+    "close": "Fermer",
+    "restart": "Préparer à nouveau la démo",
+    "restarting": "Réinitialisation…",
+    "restartFailed": "Impossible de réinitialiser la démo.",
+    "allStepsLabel": "Toutes les étapes",
+    "progressChip": "Guide de démo · étape {{current}} sur {{total}}",
+    "expand": "Déplier le guide de démo",
+    "collapse": "Replier le guide de démo",
+    "steps": {
+      "understand-state": {
+        "title": "1. Comprendre l'état opérationnel",
+        "whatYouWillSee": "Le tableau de bord affiche la disponibilité de la flotte, les points d'attention ouverts et les mouvements du jour.",
+        "whyItMatters": "Un Responsable des opérations commence chaque journée par cet aperçu pour décider où intervenir.",
+        "startAction": "Ouvrez le tableau de bord et consultez la file d'attention et la chronologie du jour.",
+        "expectedOutcome": "Vous voyez quelles réservations, véhicules ou problèmes de qualité nécessitent de l'attention."
+      },
+      "open-booking": {
+        "title": "2. Ouvrir la réservation nécessitant de l'attention",
+        "whatYouWillSee": "La réservation BK-DEMO-RETURN, active et à retourner aujourd'hui.",
+        "whyItMatters": "Les retours sont le moment où les kilométrages incorrects ou les dommages deviennent visibles pour la première fois.",
+        "startAction": "Ouvrez la réservation depuis le tableau de bord ou la liste des réservations.",
+        "expectedOutcome": "Vous voyez les détails de la réservation et le bouton pour traiter le retour."
+      },
+      "process-return": {
+        "title": "3. Traiter un retour avec une anomalie de kilométrage",
+        "whatYouWillSee": "Un formulaire de retour pré-rempli avec un relevé de kilométrage suspect, inférieur au dernier relevé connu.",
+        "whyItMatters": "Un kilométrage en baisse signale une erreur de saisie ou un véhicule confondu — cela doit être détecté avant la libération.",
+        "startAction": "Soumettez le retour avec la valeur suggérée et examinez l'aperçu du serveur avant de confirmer.",
+        "expectedOutcome": "Le retour est traité, le véhicule reçoit un statut approprié, et un problème de qualité des données est créé automatiquement."
+      },
+      "handle-quality-issue": {
+        "title": "4. Traiter le problème de qualité créé",
+        "whatYouWillSee": "Un nouveau problème « anomalie de kilométrage » en haut de la file de travail.",
+        "whyItMatters": "Chaque problème détecté a une étape de résolution unique et délimitée — rien n'est corrigé automatiquement en silence.",
+        "startAction": "Ouvrez l'aperçu qualité des données et choisissez le problème le plus récent.",
+        "expectedOutcome": "Vous voyez l'action recommandée, choisissez une résolution, et le problème se résout avec une piste d'audit."
+      },
+      "merge-duplicate": {
+        "title": "5. Examiner et traiter un client potentiellement en double",
+        "whatYouWillSee": "Deux profils clients avec le même e-mail et numéro de téléphone, comparés côte à côte.",
+        "whyItMatters": "Les clients en double divisent l'historique de réservation et compliquent la communication.",
+        "startAction": "Comparez les deux profils et choisissez celui qui doit survivre.",
+        "expectedOutcome": "Les profils sont fusionnés, les réservations sont transférées, et le profil perdant devient une fiche archivée."
+      },
+      "ask-knowledge": {
+        "title": "6. Poser une question à l'assistant de procédures",
+        "whatYouWillSee": "Une réponse avec citation issue de la base de connaissances de démo délimitée.",
+        "whyItMatters": "Le personnel a besoin d'une réponse rapide et étayée sur les procédures, sans deviner.",
+        "startAction": "Cliquez sur l'une des questions suggérées, dans la langue actuelle de l'interface.",
+        "expectedOutcome": "Vous voyez la réponse, la procédure utilisée et le texte source — ou un honnête « informations insuffisantes » si aucune n'existe."
+      },
+      "check-automation-audit": {
+        "title": "7. Vérifier l'automatisation et la piste d'audit",
+        "whatYouWillSee": "Le statut de livraison de la tâche d'automatisation de votre retour, et ses événements d'audit liés.",
+        "whyItMatters": "Chaque action importante doit être traçable : qui a fait quoi, quand, et ce qui a suivi.",
+        "startAction": "Ouvrez Intégrations pour voir le statut de livraison, et Piste d'audit pour l'historique complet.",
+        "expectedOutcome": "Vous voyez une livraison réussie (ou récupérable) et une piste d'audit lisible de vos actions."
+      },
+      "review-real-vs-simulated": {
+        "title": "8. Passer en revue ce qui est réel, simulé ou pas encore connecté",
+        "whatYouWillSee": "Un aperçu de ce qui est fonctionnellement implémenté dans cette démo, ce qui est synthétique, et quelles intégrations ne sont pas encore en direct.",
+        "whyItMatters": "Une démo n'est convaincante que si les visiteurs peuvent vérifier eux-mêmes ce qui fonctionne réellement et ce qui reste à venir.",
+        "startAction": "Lisez la page « À propos de cette démo ».",
+        "expectedOutcome": "Vous pouvez expliquer vous-même ce que {{productName}} est et n'est pas, sans explication verbale nécessaire."
+      }
+    }
+  },
+  "highlights": {
+    "eyebrow": "Points forts pour recruteurs",
+    "title": "Les choix les plus forts en 90 secondes",
+    "description": "Trois vues courtes montrent comment {{productName}} combine fiabilité opérationnelle, corrections contrôlées et IA fondée sur des sources.",
+    "duration": "± 30 s",
+    "open": "Voir dans la plateforme",
+    "proofLabel": "Preuve technique",
+    "return": { "title": "Un retour qui ne peut pas échouer silencieusement", "body": "Découvrez la validation d'impact côté serveur, la persistance atomique et une outbox qui découple l'automatisation externe du comptoir.", "proof": "Transaction · idempotence · outbox · dégradation" },
+    "quality": { "title": "Qualité des données sous contrôle humain", "body": "Comparez les profils en double, choisissez délibérément la fiche survivante et conservez l'historique des réservations et de l'audit.", "proof": "Règles explicables · aperçu · audit · rollback" },
+    "knowledge": { "title": "Une IA qui doit montrer ses sources", "body": "Posez une question de procédure et inspectez la réponse, les extraits sources et l'état honnête de preuves insuffisantes.", "proof": "RAGcore · citations · dégradation sûre" },
+    "storyTitle": "Voir les choix derrière le système ?",
+    "storyBody": "La page Ingénierie relie les flux produit à l'architecture, la fiabilité et l'état honnête des intégrations.",
+    "storyButton": "Ouvrir l'histoire d'ingénierie",
+    "fullTourButton": "Démarrer la démo complète"
+  },
+  "scenarios": {
+    "eyebrow": "Scénarios de démonstration",
+    "title": "Essayer un scénario de démonstration",
+    "description": "Cinq scénarios ciblés qui utilisent toujours les mêmes réservations, clients et véhicules fixes — toujours retrouvables après une réinitialisation.",
+    "loading": "Chargement des scénarios…",
+    "unavailable": "Les scénarios de démonstration n'ont pas pu être chargés. Veuillez réessayer.",
+    "ready": "Prêt pour la démo",
+    "notReady": "Non disponible",
+    "duration": "Durée",
+    "durationValue": "± {{minutes}} min",
+    "role": "Rôle",
+    "demonstrates": "Démontre :",
+    "requiresRole": "Nécessite le rôle : {{roles}}.",
+    "startScenario": "Démarrer le scénario",
+    "roleOr": "{{a}} ou {{b}}",
+    "roles": {
+      "operations_manager": "Responsable des opérations",
+      "rental_employee": "Collaborateur de location"
+    },
+    "items": {
+      "return-anomaly": {
+        "title": "Retour avec anomalie de kilométrage",
+        "problem": "Un véhicule revient avec un relevé de kilométrage inférieur au dernier relevé enregistré — un signe d'erreur de saisie ou de véhicule confondu.",
+        "demonstrates": "Le traitement du retour, la détection automatique de problèmes de qualité des données et la piste d'audit qui en résulte."
+      },
+      "duplicate-customer": {
+        "title": "Fusionner un possible client en double",
+        "problem": "Deux fiches client partagent la même adresse e-mail et le même numéro de téléphone — probablement la même personne, enregistrée deux fois.",
+        "demonstrates": "La fusion de clients avec conservation de l'historique des réservations et de la piste d'audit."
+      },
+      "booking-overlap": {
+        "title": "Résoudre des réservations qui se chevauchent",
+        "problem": "Un véhicule est réservé en double pour des périodes qui se chevauchent — une erreur de planification à résoudre avant le départ.",
+        "demonstrates": "La détection et la résolution contrôlée des conflits de planification."
+      },
+      "automation-retry": {
+        "title": "Relancer une tâche d'automatisation échouée",
+        "problem": "Un événement précédent n'a pas pu être livré à l'automatisation en raison d'une erreur de connexion simulée.",
+        "demonstrates": "Une livraison fiable avec des nouvelles tentatives limitées et un statut d'échec visible."
+      },
+      "knowledge-question": {
+        "title": "Poser une question de procédure",
+        "problem": "Un employé n'est pas sûr de la procédure applicable à une situation opérationnelle précise.",
+        "demonstrates": "Des réponses étayées par les sources, issues d'une base de connaissances de démo délimitée."
+      }
+    },
+    "blockedReasons": {
+      "bookingNotFound": "Réservation de démo BK-DEMO-RETURN introuvable. {{resetHint}}",
+      "bookingAlreadyProcessed": "Cette réservation a déjà été traitée depuis la dernière réinitialisation. {{resetHint}}",
+      "duplicateIssueNotFound": "Problème de démo DQ-DEMO-DUPLICATE introuvable. {{resetHint}}",
+      "issueAlreadyResolved": "Ce problème a déjà été résolu depuis la dernière réinitialisation. {{resetHint}}",
+      "overlapIssueNotFound": "Problème de démo DQ-DEMO-OVERLAP introuvable. {{resetHint}}",
+      "failedEventNotFound": "L'événement simulé en échec est introuvable. {{resetHint}}",
+      "eventAlreadyRecovered": "Cet événement a déjà été rétabli depuis la dernière réinitialisation. {{resetHint}}",
+      "knowledgeUnavailable": "La base de connaissances de démo est actuellement indisponible.",
+      "resetHint": "Réinitialisez les données de démo pour rendre ce scénario à nouveau disponible."
+    }
+  },
+  "about": {
+    "eyebrow": "À propos de cette démo",
+    "title": "Ce que {{productName}} est et n'est pas",
+    "description": "{{orgName}} est une organisation de location fictive qui rend cette démo concrète — pas une véritable entreprise.",
+    "loading": "Chargement des informations de démo…",
+    "unavailable": "Les informations de démonstration n'ont pas pu être chargées. Veuillez réessayer.",
+    "ctaTitle": "Choisissez le temps dont vous disposez",
+    "ctaBody": "Découvrez les trois moments d'ingénierie les plus forts en 90 secondes, ou suivez la démo opérationnelle complète.",
+    "ctaButton": "Démarrer la démo complète",
+    "quickTourButton": "Voir les points forts · 90 s",
+    "scenarioButton": "Ouvrir le laboratoire de scénarios",
+    "proofEyebrow": "Preuves d'ingénierie",
+    "proofTitle": "Contrôle, fiabilité et explicabilité",
+    "proofDescription": "Chaque choix technique soutient une action opérationnelle concrète.",
+    "proofRulesTitle": "Les règles restent dans le domaine",
+    "proofRulesBody": "FastAPI régit les retours, les statuts et les résolutions de qualité. n8n et les prompts ne prennent jamais de décisions faisant autorité.",
+    "proofReliabilityTitle": "Valider d'abord, orchestrer ensuite",
+    "proofReliabilityBody": "L'opération est validée atomiquement ; une outbox livre ensuite à n8n avec des tentatives limitées. Une panne ne bloque jamais le comptoir.",
+    "proofAiTitle": "L'IA doit montrer ses preuves",
+    "proofAiBody": "Les réponses RAGcore incluent des sources. Sans preuves suffisantes, l'assistant n'invente pas de réponse.",
+    "architectureFlowTitle": "De l'action utilisateur au suivi contrôlé",
+    "architectureFlowDescription": "Le système de référence reste séparé de l'orchestration externe et de l'IA.",
+    "architectureFrontend": "Interface React accessible",
+    "architectureApi": "Règles métier FastAPI",
+    "architectureDatabase": "PostgreSQL + piste d'audit",
+    "architectureOutbox": "Outbox fiable",
+    "architectureExternal": "Services externes : n8n, RAGcore et MCP Hub",
+    "architectureZonesLabel": "Limites de responsabilité de l'architecture",
+    "architectureZoneIntent": "Intention utilisateur",
+    "architectureZoneTransaction": "Transaction locale",
+    "architectureZoneEdge": "Périphérie système récupérable",
+    "architectureFlowLabel": "Flux système interactif de l'interface aux services externes",
+    "architectureCommitBoundary": "Après validation",
+    "architectureInteractionHint": "Sélectionnez une étape pour examiner sa garantie opérationnelle et ses points de contrôle.",
+    "architectureSelectedStep": "Étape {{current}} sur {{total}}",
+    "architectureBoundaryLabel": "Responsabilité",
+    "architectureEvidenceLabel": "Points de contrôle",
+    "architectureDetails": {
+      "Frontend": {
+        "summary": "Rend le rôle et l'intention explicites",
+        "body": "Des formulaires accessibles recueillent les données validées et montrent l'impact avant confirmation. L'interface ne décide jamais seule d'un statut métier.",
+        "proofOne": "Garde de route par rôle",
+        "proofTwo": "Aperçu avant confirmation"
+      },
+      "Api": {
+        "summary": "Valide chaque règle opérationnelle",
+        "body": "FastAPI applique les statuts, invariants et règles de résolution à la frontière de l'API, indépendamment de ce que le navigateur envoie.",
+        "proofOne": "Validation Pydantic",
+        "proofTwo": "Décision métier côté serveur"
+      },
+      "Database": {
+        "summary": "Valide les données et l'audit atomiquement",
+        "body": "PostgreSQL enregistre la modification opérationnelle et sa preuve d'audit dans la même transaction, empêchant tout changement d'état partiel.",
+        "proofOne": "UUID + référence publique",
+        "proofTwo": "UTC + piste d'audit continue"
+      },
+      "Outbox": {
+        "summary": "Enregistre durablement le suivi",
+        "body": "L'enregistrement outbox est validé avec l'opération. Un worker ne livre qu'ensuite, de façon idempotente et avec des tentatives limitées, vers l'orchestration.",
+        "proofOne": "Livraison après validation",
+        "proofTwo": "Idempotence + tentatives limitées"
+      },
+      "External": {
+        "summary": "Se dégrade sans perte locale",
+        "body": "n8n, RAGcore et MCP Hub disposent de délais d'attente et d'un état de santé visible. Une panne reste récupérable et l'IA ne répond jamais sans preuves suffisantes.",
+        "proofOne": "État de santé + délais",
+        "proofTwo": "Aucune réponse sans preuve"
+      }
+    },
+    "verificationTitle": "Construit pour être vérifiable",
+    "verificationBody": "Les règles métier, contrats d'API, modes dégradés et la démo complète sont testés automatiquement. Le dépôt contient les commandes d'acceptation exactes et le dossier de preuves.",
+    "problemTitle": "Le problème fictif",
+    "problemBody": "{{orgName}} loue environ 50 campings-cars et fourgonnettes depuis un site principal. Les réservations, retours, fiches clients et l'entretien vivaient jusqu'ici dans des feuilles de calcul séparées et des échanges verbaux, si bien que les problèmes (clients en double, kilométrages incorrects, véhicules réservés en double) n'apparaissaient que tardivement. {{productName}} montre comment un système unique et connecté signale ces problèmes tôt et permet de les résoudre de façon contrôlée.",
+    "scopeTitle": "Pour qui et avec quelle portée",
+    "scopeBody": "Cette démo s'adresse à quiconque veut voir comment {{productName}} traite les problèmes opérationnels d'un petit loueur : Responsables des opérations et Collaborateurs de location, et toute personne évaluant l'approche. La portée est délibérément limitée à une preuve de concept unique et cohérente — pas de comptabilité, pas de paiements, pas de réservations publiques, pas de CRM ou ERP complet.",
+    "realTitle": "Ce qui fonctionne réellement",
+    "realBody": "Tout ce qui suit est du code fonctionnel, pas seulement une maquette : accès et sessions basés sur les rôles, gestion des véhicules et réservations, traitement des retours avec validation côté serveur, cinq règles de qualité des données avec chacune sa propre étape de résolution, une piste d'audit complète, une livraison automatisée vers n8n avec nouvelles tentatives limitées, un déploiement basé sur Docker, et une suite de tests automatisés (backend et Playwright de bout en bout).",
+    "syntheticTitle": "Ce qui est synthétique",
+    "syntheticBody": "L'organisation, tous les clients, véhicules, réservations, historiques d'entretien, procédures de la base de connaissances et les scénarios préconfigurés sont entièrement inventés. Aucune donnée ne fait référence à une personne, un véhicule ou une entreprise réels ; les adresses e-mail utilisent uniquement le domaine de test {{testDomain}}.",
+    "architectureTitle": "Architecture en bref",
+    "architectureBody": "Un frontend React/TypeScript communique avec un backend FastAPI (PostgreSQL via des migrations SQLAlchemy/Alembic) ; les règles métier importantes vivent dans le backend, pas dans n8n ni dans des prompts. Les retours et autres événements sont d'abord validés localement, puis livrés de façon asynchrone à n8n via une tâche d'automatisation, de sorte qu'une panne temporaire de l'automatisation ne bloque jamais une action opérationnelle.",
+    "securityTitle": "Sécurité et accès",
+    "securityBody": "L'accès passe par des cookies de session signés, HTTP-only, par rôle ; chaque rôle est lié à un ensemble de routes autorisées, appliqué côté serveur et reflété dans la navigation. Les changements d'état importants sont toujours vérifiés et enregistrés — jamais corrigés automatiquement en silence.",
+    "testingTitle": "Comment cela est testé",
+    "testingBody": "Une suite de tests backend automatisée couvre les règles métier et les contrats d'API ; une suite Playwright de bout en bout complète couvre les parcours utilisateurs, y compris cette expérience de démo elle-même en trois langues. Chaque modification est également validée sur une installation propre (base de données vide, reconstruite à partir des données initiales) avant le déploiement.",
+    "integrationsTitle": "Intégrations — étiquetées honnêtement",
+    "integrationsDescription": "Ce qui est opérationnel, ce qui est en mode démo, et ce qui n'est pas encore connecté.",
+    "resetTitle": "Restaurer l'environnement de démo",
+    "resetBodyManager": "L'environnement peut être réinitialisé à son état de départ à tout moment. Dernière réinitialisation : <strong>{{when}}</strong>. Utilisez <strong>Réinitialiser les données de démo</strong> dans la barre latérale pour recommencer.",
+    "resetBodyEmployee": "L'environnement peut être réinitialisé à son état de départ à tout moment. Dernière réinitialisation : <strong>{{when}}</strong>. Un Responsable des opérations peut réinitialiser l'environnement de démo via la barre latérale.",
+    "limitationsTitle": "Limitations",
+    "limitationsBody": "Il s'agit d'une plateforme opérationnelle ciblée, pas d'un ERP complet. La comptabilité, les paiements, les réservations publiques et un CRM générique sont délibérément hors périmètre. Les intégrations externes sont évaluées séparément et honnêtement à partir de preuves récentes.",
+    "unknown": "inconnu"
+  },
+  "integrationSummary": {
+    "titles": {
+      "n8n": "Automatisation (n8n)",
+      "ragcore": "Assistant de connaissances (RAGcore)",
+      "mcp_hub": "ITWorx MCP Hub"
+    },
+    "n8nDetail": "{{succeeded}} réussi(s) · {{failed}} échoué(s) · {{pending}} en attente.",
+    "ragcoreDetail": "{{count}} procédures indexées dans {{collection}}.",
+    "ragcoreSourceDetail": "{{source_count}} procédures sources gérées sont disponibles ; RAGcore ne fournit pas de comptage d'index fiable.",
+    "mcpDetailOperational": "Des appels d'outils contrôlés en direct depuis le Hub sont confirmés dans la piste d'audit.",
+    "mcpDetailPrepared": "Quatre outils en lecture seule sont prêts contractuellement ; aucun appel récent du Hub n'a été enregistré."
+  }
+}

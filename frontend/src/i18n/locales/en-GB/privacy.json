@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Assure / Governance",
+  "title": "Privacy management",
+  "description": "Export personal data, monitor retention and anonymise safely with a complete audit trail.",
+  "managerOnly": "These governance functions are available to Operations Managers only.",
+  "loading": "Loading privacy policy…",
+  "error": "The privacy action could not be completed. Check the reference and retention period.",
+  "policyTitle": "Retention policy",
+  "totalCustomers": "Customers",
+  "eligibleCustomers": "Eligible",
+  "anonymizedCustomers": "Anonymised",
+  "bookingRetention": "Minimum booking retention",
+  "auditRetention": "Audit retention",
+  "days_one": "{{count}} day",
+  "days_other": "{{count}} days",
+  "customerRef": "Customer reference",
+  "exports": {"title":"Data exports","detail":"Download a customer file as JSON or a bounded audit export as CSV. Every export is logged.","customer":"Download customer file","audit":"Download audit CSV"},
+  "anonymize": {"title":"Anonymise customer","detail":"Irreversible. Active bookings and bookings newer than {{days}} days block this action.","reason":"Reasoned justification","confirmation":"Type {{ref}} to confirm","submit":"Anonymise permanently","working":"Anonymising…","anonymized":"{{ref}} was anonymised.","already_anonymized":"{{ref}} was already anonymised."}
+}

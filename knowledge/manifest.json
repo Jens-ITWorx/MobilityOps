@@ -1,0 +1,107 @@
+{
+  "tenant": "northstar-mobility-demo",
+  "workspace": "mobilityops",
+  "collection": "internal-procedures",
+  "documents": [
+    {
+      "path": "knowledge/procedures/01-vehicle-checkout.md",
+      "sha256": "31f9dd030e06f80b4320030df1749d170e6196aed38cb3021a87ca6fb8be3318",
+      "document_id": "vehicle-checkout-procedure",
+      "title": "Vehicle checkout procedure",
+      "version": "1.2",
+      "effective_date": "2026-06-01",
+      "department": "Rental Operations",
+      "status": "active"
+    },
+    {
+      "path": "knowledge/procedures/02-vehicle-return.md",
+      "sha256": "dc6bb97065a420ed0f0d828721135655ebb5510a394c3be84fe7fd0a846daf17",
+      "document_id": "vehicle-return-procedure",
+      "title": "Vehicle return procedure",
+      "version": "2.0",
+      "effective_date": "2026-07-01",
+      "department": "Rental Operations",
+      "status": "active"
+    },
+    {
+      "path": "knowledge/procedures/03-damage-handling.md",
+      "sha256": "ebba2c8146bff345139a4899d691763cdba40331ead10f06058b11d63ccbaf20",
+      "document_id": "damage-procedure",
+      "title": "Damage handling procedure",
+      "version": "1.3",
+      "effective_date": "2026-06-15",
+      "department": "Operations",
+      "status": "active"
+    },
+    {
+      "path": "knowledge/procedures/04-odometer-anomalies.md",
+      "sha256": "93554311119b9ce16f4a16d39ccb97807032c1f34c778117e5644a8c4be52279",
+      "document_id": "odometer-anomaly-guideline",
+      "title": "Odometer anomaly guideline",
+      "version": "1.1",
+      "effective_date": "2026-05-20",
+      "department": "Operations",
+      "status": "active"
+    },
+    {
+      "path": "knowledge/procedures/05-cleaning-checklist.md",
+      "sha256": "d65f0aafdb684db50a3d26aeb28fbffa8aec1851fc4f4cb78e9c9e01446884da",
+      "document_id": "cleaning-checklist",
+      "title": "Vehicle cleaning checklist",
+      "version": "1.4",
+      "effective_date": "2026-06-10",
+      "department": "Fleet Preparation",
+      "status": "active"
+    },
+    {
+      "path": "knowledge/procedures/06-maintenance-escalation.md",
+      "sha256": "f2bdaf59c2c5f2a3fa82b1c038cadf116ad89af2b1fd27b0d48f41b92eecf0fe",
+      "document_id": "maintenance-escalation",
+      "title": "Maintenance escalation procedure",
+      "version": "1.1",
+      "effective_date": "2026-04-01",
+      "department": "Workshop",
+      "status": "active"
+    },
+    {
+      "path": "knowledge/procedures/07-customer-documents.md",
+      "sha256": "b979213e49885d4ffc3224e646cd2e413f0c3affc2bc8e6269ceb129f418efdb",
+      "document_id": "customer-document-requirements",
+      "title": "Required customer documents",
+      "version": "1.0",
+      "effective_date": "2026-07-01",
+      "department": "Rental Operations",
+      "status": "active"
+    },
+    {
+      "path": "knowledge/procedures/08-privacy.md",
+      "sha256": "39981d9871f0bf6c4d495809ca0026ad16d646e5b68bcbf7e6c08315a04fd1e6",
+      "document_id": "privacy-guideline",
+      "title": "Operational privacy guideline",
+      "version": "1.0",
+      "effective_date": "2026-03-01",
+      "department": "Management",
+      "status": "active"
+    },
+    {
+      "path": "knowledge/procedures/09-booking-conflicts.md",
+      "sha256": "d649ed697d9825cddb6ba33aed7d3bd125737d6543e5456d5853e277f73b0090",
+      "document_id": "booking-conflict-procedure",
+      "title": "Booking conflict procedure",
+      "version": "1.2",
+      "effective_date": "2026-06-20",
+      "department": "Operations",
+      "status": "active"
+    },
+    {
+      "path": "knowledge/procedures/10-roles-and-escalation.md",
+      "sha256": "9f62e555e89737d0096b972ca1ee15fc32e53368f50328a3dee5f64671015c4f",
+      "document_id": "roles-and-escalation",
+      "title": "Roles and escalation matrix",
+      "version": "1.0",
+      "effective_date": "2026-06-01",
+      "department": "Management",
+      "status": "active"
+    }
+  ]
+}

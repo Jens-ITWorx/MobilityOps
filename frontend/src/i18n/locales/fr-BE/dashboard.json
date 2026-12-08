@@ -1,0 +1,85 @@
+{
+  "eyebrow": "Exploitation / Aperçu en direct",
+  "greeting": {
+    "morning": "Bonjour",
+    "afternoon": "Bonjour",
+    "evening": "Bonsoir",
+    "night": "Bon retour"
+  },
+  "greetingBody": {
+    "morning": "Voici l'état de votre flotte pour aujourd'hui.",
+    "afternoon": "Voici l'aperçu actuel de votre flotte.",
+    "evening": "Voici l'aperçu de votre flotte pour ce soir.",
+    "night": "Voici le dernier aperçu de votre flotte."
+  },
+  "description": "Disponibilité, exceptions et transferts de l'activité en cours.",
+  "viewFleet": "Voir la flotte",
+  "demoStart": {
+    "title": "Essayer un scénario de démonstration",
+    "readyCount": "{{ready}} scénarios sur {{total}} prêts pour la démo.",
+    "readyCountFallback": "Cinq scénarios ciblés.",
+    "startGuide": "Démarrer le guide de démo",
+    "resumeGuide": "Poursuivre le guide de démo ({{current}}/{{total}})",
+    "viewScenarios": "Voir les scénarios"
+  },
+  "readiness": {
+    "title": "Disponibilité de la flotte",
+    "description": "En direct depuis l'état persistant des véhicules",
+    "openFleet": "Ouvrir la flotte",
+    "available": "Disponible",
+    "rented": "Loué",
+    "cleaning": "Nettoyage",
+    "maintenance": "Entretien",
+    "blocked": "Bloqué"
+  },
+  "attention": {
+    "title": "File d'attention",
+    "description": "{{openIssues}} problèmes de qualité ouverts · {{workflowExceptions}} exceptions de workflow",
+    "reviewQueue": "Examiner la file",
+    "remaining_one": "Encore un point d’attention",
+    "remaining_other": "Encore {{count}} points d’attention",
+    "remainingHint": "Ouvrir la file de travail complète",
+    "filterPlaceholder": "Filtrer les problèmes…",
+    "filterAriaLabel": "Rechercher dans la file d'attention",
+    "severityAll": "Toute gravité",
+    "severityHigh": "Critique",
+    "severityMedium": "Avertissement",
+    "severityLow": "Info",
+    "severityAriaLabel": "Gravité",
+    "tierNow": "À traiter maintenant",
+    "tierToday": "À suivre aujourd'hui",
+    "tierLater": "À contrôler plus tard",
+    "empty": "Aucun problème ne correspond à ce filtre.",
+    "openRecord": "Ouvrir {{title}}"
+  },
+  "movements": {
+    "title": "Mouvements du jour",
+    "description": "Départs et retours en Europe/Bruxelles",
+    "allBookings": "Toutes les réservations",
+    "empty": "Aucun mouvement prévu aujourd'hui.",
+    "departure": "départ",
+    "return": "retour",
+    "openBooking": "Ouvrir la réservation {{ref}}"
+  },
+  "integrationPulse": {
+    "title": "État des intégrations",
+    "description": "Preuves actuelles des services connectés",
+    "systemDetail": "Détail du système",
+    "n8nTitle": "Livraison n8n",
+    "n8nSummary": "{{succeeded}} réussies · {{failed}} échouées",
+    "n8nLatest": "Dernier événement {{ref}}",
+    "n8nNoEvidence": "Aucune preuve d'automatisation enregistrée",
+    "knowledgeTitle": "Assistant de connaissances",
+    "knowledgeSummary": "{{count}} procédures indexées",
+    "knowledgeIndexUnknown": "{{count}} sources de connaissances · taille d’index non vérifiable",
+    "knowledgeUnavailable": "Vérification de santé indisponible",
+    "mcpTitle": "MCP Hub",
+    "mcpEnabled": "Enregistrement activé",
+    "mcpNotConnected": "Pas encore connecté"
+  },
+  "recent": {
+    "title": "Activité récente",
+    "description": "Derniers changements de workflow audités",
+    "empty": "Aucune activité d'automatisation enregistrée."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "eyebrow": "Assurance / Connaissances étayées",
+  "title": "Connaissance des procédures",
+  "description": "Posez des questions opérationnelles. Les réponses ne s'affichent que lorsque {{provider}} renvoie suffisamment de preuves citées.",
+  "providerDemo": "la base de connaissances de démo",
+  "providerRagcore": "RAGcore",
+  "providerChecking": "la source de connaissances",
+  "providerUnavailable": "le service de connaissances",
+  "statusChecking": "Vérification de la source…",
+  "statusCheckingDetail": "Récupération de l’état actuel du fournisseur.",
+  "statusAvailable": "Disponible",
+  "statusUnavailable": "Indisponible",
+  "proceduresIndexed": "{{count}} procédures indexées",
+  "proceduresIndexUnknown": "La taille de l'index n'est pas disponible via cette connexion",
+  "proceduresAvailable": "{{count}} procédures sources gérées disponibles",
+  "technicalDetails": "Détails techniques du fournisseur",
+  "progress": { "retrieving": "Sélection des sources", "checking": "Vérification des preuves", "composing": "Construction de la réponse" },
+  "sourceTitles": {
+    "damage-procedure": "Dommages au retour du véhicule",
+    "vehicle-availability-procedure": "Rétablir la disponibilité du véhicule",
+    "vehicle-return-procedure": "Enregistrer un retour de véhicule",
+    "odometer-anomaly-procedure": "Examiner une anomalie kilométrique",
+    "checkout-procedure": "Contrôles obligatoires au départ"
+  },
+  "statistics": {
+    "scope": "Portée linguistique : les chiffres d’index et de sources concernent la langue actuelle ; le rapport n8n couvre les trois langues.",
+    "verifiedIndexed": "correspondance exacte et publication active dans cette langue",
+    "sourceDocuments": "documents sources dans cette langue",
+    "reportedSynced": "synchronisation signalée par n8n",
+    "reportedFailed": "échecs de synchronisation signalés",
+    "lastSync": "Dernier rapport de synchronisation : {{when}}. L’état de l’index est contrôlé indépendamment via l’identité exacte et la version RAGcore active de chaque source gérée.",
+    "noSyncReport": "Aucun rapport de synchronisation reçu. Les preuves d’indexation sont contrôlées séparément via les versions RAGcore actives."
+  },
+  "providerNote": "Cette démo répond à partir d'un petit ensemble fixe de procédures indexées — pas d'une connexion RAGcore en direct. Un backend RAGcore en direct reprendra plus tard la même interface sans changer le fonctionnement de cette page.",
+  "askHeading": "Poser une question de procédure",
+  "askSubheading": "Recherche → vérification des preuves → réponse étayée",
+  "questionLabel": "Question",
+  "questionPlaceholder": "p. ex. Que dois-je faire quand un véhicule revient endommagé ?",
+  "ask": "Demander",
+  "asking": "Question en cours…",
+  "askFailed": "Impossible de joindre le service de connaissances.",
+  "feedbackFailed": "Impossible d’enregistrer le retour.",
+  "suggestedLabel": "Essayez :",
+  "suggestedQuestions": [
+    "Que dois-je faire quand un véhicule revient avec des dommages ?",
+    "Comment enregistrer le retour d'un véhicule ?",
+    "Quand un véhicule peut-il redevenir disponible ?",
+    "Qui examine un relevé de kilométrage inhabituel ?",
+    "Quels contrôles sont requis avant le départ ?"
+  ],
+  "emptyTitle": "Des preuves avant les réponses",
+  "emptyDescription": "Posez des questions sur les retours, les dommages, les inspections ou une autre procédure indexée. {{productName}} n'invente jamais de réponse en l'absence de preuves.",
+  "retrievalFlow": {
+    "question": "Question",
+    "sources": "Sources",
+    "answer": "Réponse"
+  },
+  "questionLabelExchange": "Question",
+  "evidenceStates": {
+    "grounded": "Étayé par des procédures citées",
+    "insufficient": "Preuves insuffisantes",
+    "unavailable": "Service de connaissances indisponible"
+  },
+  "unavailableBody": "Le service de connaissances est actuellement inaccessible. Les fonctions opérationnelles ne sont pas affectées — réessayez plus tard.",
+  "sourceVersion": "v{{version}}",
+  "answeredIn": "Réponse en {{seconds}} s",
+  "sourceTechnicalVersion": "Version technique de la source disponible dans l’audit",
+  "feedbackLabel": "Avis sur la réponse",
+  "feedbackPrompt": "Cette réponse était-elle utile ?",
+  "feedbackThanks": "Avis enregistré",
+  "feedbackHelpful": "Oui",
+  "feedbackNotHelpful": "Non"
+}

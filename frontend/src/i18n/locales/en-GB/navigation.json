@@ -1,0 +1,53 @@
+{
+  "skipToContent": "Skip to main content",
+  "groups": {
+    "operate": "Operate",
+    "assure": "Assure"
+  },
+  "items": {
+    "overview": "Overview",
+    "fleet": "Fleet",
+    "bookings": "Bookings",
+    "quality": "Data quality",
+    "knowledge": "Knowledge",
+    "integrations": "Integrations",
+    "audit": "Audit trail",
+    "users": "Users",
+    "privacy": "Privacy",
+    "engineering": "Engineering"
+  },
+  "primaryNavLabel": "Primary navigation",
+  "mobileNavLabel": "Mobile navigation",
+  "more": "More",
+  "openNavigation": "Open navigation",
+  "closeNavigation": "Close navigation",
+  "sidebarEnvironment": "Demo environment",
+  "sidebarEnvironmentDetail": "Synthetic data only",
+  "resetDemoData": "Reset demo data",
+  "resetConfirmTitle": "Confirm demo reset",
+  "resetConfirmBody": "All synthetic changes will be discarded and deterministic demo data restored. You will be signed out.",
+  "resetting": "Resetting…",
+  "resetConfirmYes": "Yes, reset",
+  "resetCancel": "Cancel",
+  "resetFailed": "Could not reset demo data.",
+  "searchLabel": "Search {{productName}}",
+  "searchPlaceholder": "Search fleet, booking or section…",
+  "searchShortcutHint": "Ctrl K",
+  "searchSearching": "Searching…",
+  "searchUnavailable": "Search is unavailable right now.",
+  "searchNoResults": "No matches for \"{{query}}\".",
+  "searchVehicleSummary": "{{make}} {{model}} · {{location}}",
+  "searchSections": {
+    "overview": "Operations dashboard",
+    "fleet": "Vehicle registry",
+    "bookings": "Rental bookings",
+    "quality": "Quality workbench",
+    "knowledge": "Procedure assistant",
+    "integrations": "Automation and integration status",
+    "audit": "Audit history",
+    "privacy": "Privacy management"
+  },
+  "switchRole": "Switch role",
+  "switchRoleTitle": "Switch demo role",
+  "languageSwitcherLabel": "Change language"
+}
